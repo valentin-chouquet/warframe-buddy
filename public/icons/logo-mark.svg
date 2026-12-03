@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Warframe Buddy">
+  <!-- Marque géométrique : anneau Orokin + carré vitruvien inscrit + ogive-lotus à cœur
+       d'énergie + deux bras. Dérivée de l'ancienne illustration, redessinée en formes
+       nettes pour rester lisible en petit et servir de favicon vectorielle. -->
+  <defs>
+    <linearGradient id="wbGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8c870"/>
+      <stop offset="1" stop-color="#7a6020"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="29" fill="none" stroke="url(#wbGold)" stroke-width="2"/>
+  <rect x="12.5" y="12.5" width="39" height="39" fill="none" stroke="#c8a040" stroke-width="1" opacity=".4"/>
+  <path d="M13 46C15 32 21 24 29.5 19.5" fill="none" stroke="#c8a040" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+  <path d="M51 46C49 32 43 24 34.5 19.5" fill="none" stroke="#c8a040" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+  <path d="M32 8C41 21 43 34 32 52 21 34 23 21 32 8Z" fill="url(#wbGold)"/>
+  <path d="M32 16.5C36 25 37 34 32 43.5 27 34 28 25 32 16.5Z" fill="#cfe4ea" opacity=".9"/>
+  <g fill="#c8a040">
+    <circle cx="32" cy="3" r="2.2"/>
+    <circle cx="32" cy="61" r="2.2"/>
+    <circle cx="3" cy="32" r="2.2"/>
+    <circle cx="61" cy="32" r="2.2"/>
+  </g>
+</svg>

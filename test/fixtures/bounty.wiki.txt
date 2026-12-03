@@ -1,0 +1,152 @@
+==Chrysalith Bounties (Zariman Ten Zero)==
+
+===Rewards===
+{{Transclude|Chrysalith/Rewards}}
+
+===Objectives and Mission Types===
+{{UpdateMe|Missing details}}
+Here are the details for all known possible Chrysalith bounties.  Note that the bounty objective is always mandatory - failing to complete it will result in no rewards from the bounty mission, aside from [[Mastery Rank|progress]].  Where objectives vary between tiers, the relevant tiers are noted in parentheses.  For example: ''Find and activate 1 (T1–3) / 2 (T4–5) Lohk Surges'' means that Tiers 1 through 3 require activating one Lohk Surge, while Tiers 4 and 5 require activating two.
+{{CustomCollapsible|Chrysalith Bounty Missions|ChryBoMi}}
+{| class="wikitable sortable"
+! Zariman Mission Type !! Bounty Tier(s) !! Bounty Name !! Bounty Objective !! Bounty Description !! Community Notes
+|-
+| All
+| Tier 3-5
+| WAKE AND BANISH
+| Awaken a Dormant [[Void Angel]] and Defeat it
+| Dormant Void Angels are too dangerous to be left alone. Wake one and destroy it.
+| The Dormant Void Angel is a unique (one per bounty mission, even an endless one) interactable stationary object that during this bounty will be marked with a special globally-visible yellow objective in-world icon in the HUD at the beginning of the mission. When you are ready for a combat encounter with it - approach and interact with it (default: {{Keybind|X}}). This bounty is a good way to farm {{Resource|Voidplume Pinion}}, since one is a guaranteed drop from a defeated Dormant Void Angel, while outside of this bounty Dormant Void Angels are not marked with an objective icon, making them much harder to find.
+|-
+| All
+|
+| ?
+| Collect ? (T?) Credits
+| ?
+|
+|-
+| All
+| All
+| BOOST MELICA'S MORALE
+| Find A [[Zarium Accolade]] And Take It To [[Cephalon Melica|Melica]]
+| We can't let Cephalon Melica become unstable. She wants to teach, so play along.
+| Extraction is disabled until an Accolade has been handed in to Melica. Melica is only marked on the minmap/HUD with an objective icon when within 100 metres of it, while Accolades are '''not''' marked on the HUD with an objective icon (although they are marked on the minimap as resource pickups with [[Radar#Loot Radar|Loot Radar]] mods), making aborting the mission the only option if either Melica or an Accolade cannot be found while exploring the map.
+|-
+| All
+| All
+| ASSAULT THE GRINEER /<br />REPEL THE CORPUS
+| Kill 100 (T1-2) / 150 (T3) / 200 (T4) / 250 (T5) Enemies
+| '''Grineer variant:''' [[Grineer Queens|The Worm Queen]] has limited troop numbers. Show her attacking us was a mistake. <br /> '''Corpus variant:''' Granum's plunderers have had the run of this ship for long enough. Punish them.
+| 
+|-
+| All
+| All
+| STEAL NEW STRENGTH
+| Find and activate 1 (T1-3) / 2 (T4-5) [[Zariman Ten Zero#Lohk Surge|Lohk Surges]]
+| We can't pass up any opportunity to draw helpful power from the Void.
+| Lohk Surges are interactable stationary objects that during this bounty will be marked with a special globally-visible yellow objective in-world icons in the HUD at the beginning of the mission. To complete the bounty objective - approach and interact with them (default: {{Keybind|X}}). <br />'''Bug:''' sometimes the Surges and their icons will not spawn at the beginning of the mission, making aborting the mission the only option to get out of the mission.
+|-
+| All
+| All
+| WORK WITHOUT WARFRAMES
+| Kill 10 (T1-2) / 20 (T3) / 30 (T4) / 40 (T5) Enemies as [[Operator]]
+| We can't become too dependent on your Warframes. Prove you can cope without.
+| Only the killing blow must be dealt by the Operator, thus tougher enemies can first be weakened with Warframe weapons before switching to the Operator and finishing them off.
+
+
+It is best to complete the bounty objective early, since there is a limited number of enemies in non-endless missions that will make aborting the mission the only option should all enemies be killed before this objective has been completed, while in endless missions enemy levels will increase slowly as the mission progresses, making it progressively harder to complete this objective later on in the mission.
+|-
+| All
+| Tier 4-5
+| WEAPONS ONLY EXTERMINATION*<br /><sub>*Despite the bounty name, this bounty is also found on mission types other than [[Exterminate]].</sub>
+| Complete Mission Without [[Abilities]]
+| We can't become reliant on your impressive abilities. Prove you can do without.
+| [[Warframes|Warframe]] abilities {{Keybind|1}}-{{Keybind|4}} are disabled for the duration of the whole mission as if under [[Nullifier Crewman|Nullifier field]], however [[Operator]] (Warframe ability {{Keybind|5}}) and their [[Focus]] abilities can still be used.
+
+
+An absence of Warframe [[Abilities]] can be mitigated against by only considering Waframe [[Attributes]], and choosing an innately [[Armor|tanky]] (e.g. {{WF|Valkyr}}) and/or [[Sprint Speed|fast]] (e.g. {{WF|Gauss}}) Warframe while disregarding their abilities, and modding the warframe appropriately for this bounty (i.e. replacing any Warframe ability-impacting [[Mod]]s with mods boosting e.g. attributes, providing utility, such as [[Radar]], or boosting [[Weapons]] characteristics with e.g. {{M|Vigorous Swap}} or [[:Category:Vigilante Mods]]).
+|-
+| [[Exterminate]]
+| All
+| EFFICIENT EXTERMINATION
+| Complete Mission In Under 6 Minutes
+| A short, sharp shock will make our enemies think again. Get it done fast.
+| Countdown stops when enemy kill count is reached allowing players to explore the map. Should the enemy kill count not be reached within 6 minutes - this will cause the mission to fail instantly.
+|-
+| [[Mobile Defense]]
+| Tier 1-3
+| DEFEND CONSOLE SHIELDS
+| Keep Defense Targets Shields Intact
+| Energy is currently limited in this sector. We can't afford to let any shields go down.
+| The mission will fail instantly should any of the 3 consecutive defense console shields be reduced to 0. Using defensive [[Warframes|Warframe]] [[Abilities]] such as {{WF|Limbo}}'s {{A|Cataclysm}} + {{A|Stasis}} or {{WF|Nova}}'s slowing {{A|Molecular Prime}}, or [[Operator]]'s {{Arcane|Magus Lockdown}} can make this bounty considerably easier, however [[Thrax Centurion|Thrax]] enemies will still pose a challenge as they are immune to crowd control while their [[Overguard]] is still active.
+|-
+| [[Void Armageddon]]
+| All
+| ACCUMULATE ARGOZENE
+| Collect 3 (T1-2) / 5 (T3) / 7 (T4) / 9 (T5) Argozene Canisters
+| We need to optimize Cavalero's Argozene deployment systems.
+| 
+|-
+| Void Armageddon
+| All
+| DIVERSIFY OUR ARMAMENTS
+| Have All Armament Types Active At Once
+| We need data. Check how each Armament type is performing.
+| 
+|-
+| Void Armageddon
+| All
+| DEVASTATE THE ANGELS
+| Kill 2 (T1-3) / 3 (T4-5) Void Angels
+| Too many Void Angels are waking up. Take some down.
+|
+|-
+| Void Armageddon
+| Tier 4-5
+| PROTECT OUR EXODAMPERS
+| Destroy Void Angels 2 (T4) / 3 (T5) {{sic}}, Keep Exodampers Intact
+| Replacing Exodampers costs valuable resources. Keep them intact.
+| The mission will fail instantly should an Exodamper be destroyed before the required number of Void Angels has been defeated. Note that here "intact" does ''not'' mean "without receiving any damage", i.e. the mission will ''not'' fail only because an Exodamper receives some damage. Instead the mission will only fail when an Exodamper's hit points reach 0, making this bounty similar to a conventional [[Mobile Defense]]. Using defensive [[Warframes|Warframe]] [[Abilities]] such as {{WF|Limbo}}'s {{A|Cataclysm}} + {{A|Stasis}} or {{WF|Nova}}'s slowing {{A|Molecular Prime}}, or [[Operator]]'s {{Arcane|Magus Lockdown}} can make this bounty considerably easier.
+|-
+| [[Void Cascade]]
+| All
+| RIDE THE CASCADE
+| Use 6 (T1-2) / 8 (T3) / 10 (T4) / 12 (T5) Exolizers
+| This Cascade is unusually intense. We need you to stay on top of it for longer.
+| 
+|-
+| Void Cascade
+| All
+| MINIMIZE VOID CONTAMINATION
+| Use 4 (T1-2) / 5 (T3) / 7 (T4) / 9 (T5) Exolizers Keeping Meter Below 50%
+| The Void Flood Exolizers can't cope with the contamination levels we're seeing. Keep it low.
+| The mission will fail instantly should the meter rise above 50% before the required number of Exolizers have been used (in other words completed).
+|-
+| [[Void Flood]]
+| All
+| HARVEST VITOPLAST DROPLETS
+| Collect 75 (T1-2) / 100 (T3) / 200 (T4) / 300 (T5) Vitoplast
+| Vitoplast needs to be put to use, not left floating around.
+|
+|-
+| Void Flood
+| All
+| HARVEST VITOPLAST GLOBULES
+| Collect 4 (T1-2) / 6 (T3) / 8 (T4) / 10 (T5) Large Vitoplast Globules
+| Those drifting masses of Vitoplast need gathering up, for efficiency's sake.
+| Globules are shown with a special cyan circle icon on the [[Radar]]. Globules dropped by [[Skittergirl]] do not count. {{WF|Titania}}'s {{A|Razorwing}} simplifies collecting floating globules.
+|-
+| Void Flood
+| Tier 2-5
+| REPAIR THE RUPTURES
+| Seal 6 (T2) / 9 (T3) / 12? (T4) / 15 (T5) Ruptures
+| The Albrecht Membrane can't take this kind of punishment. Prioritize Rupture sealing.
+| 
+|-
+| Void Flood
+| All
+| FIGHT VOID FLOOD EFFICIENTLY
+| Close 3 (T1-2) / 6 (T3) / 9? (T4) / 12 (T5) Ruptures And Keep Meter Below 70%
+| Too many ruptures lately. We can't afford to be lax on this one.
+| The mission will fail instantly should the meter rise above 70% before the required number of Ruptures have been closed.
+|-
+|}

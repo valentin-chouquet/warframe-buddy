@@ -1,0 +1,18 @@
+# Données mutables — JAMAIS dans git (base SQLite, comptes, progression, cache images).
+# On garde seulement le fichier d'amorce Helminth, qui est de la donnée source.
+data/*
+!data/helminth-seed.json
+
+# Secrets et surcharges spécifiques à un déploiement.
+.env
+.env.example
+docker-compose.override.yml
+
+# Divers.
+node_modules/
+*.log
+.DS_Store
+.claude/
+
+# Chromium headless de test (libs extraites via apt-get download, cf. docs/technical-notes.md).
+.chromium-cache/

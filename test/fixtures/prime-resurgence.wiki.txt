@@ -1,0 +1,214 @@
+{{Infobox
+| Box title=Prime Resurgence
+| image=Prime-resurgence-logo.png
+}}
+
+'''Prime Resurgence''' is a [[Prime]] unvaulting program run by [[Varzia]]. Initially introduced in {{ver|30.9.4}} for a limited time from November 16, 2021 7PM UTC to January 25, 2022 7PM UTC, it was made permanent in {{ver|32.0.3}}.
+
+Varzia's Prime wares from the '''[[Prime Vault]]''' change on a monthly basis (exactly 28 days), and changes at '''18:00''' UTC. Exceptions to this can occur if there is a specific Resurgence-focused event.
+{{Toclimit|2}}
+{{clr}}{{ReturnNav}}
+
+<!-- (…coupé pour la fixture…) -->
+
+</tabber>
+|
+{| border="1" cellpadding="0" cellspacing="0" data-tableid="CollectedRelics" class="article-table lighttable sortable" style="text-align:left; font-size:.9em;; width:15vmin; margin:0 auto"
+! style="text-align:center;width:10vmin;"|Relics
+|- data-rowid="LithK4"
+|{{Relic|Lith K4}}
+|- data-rowid="MesoD5"
+|{{Relic|Meso D5}}
+|- data-rowid="NeoN12"
+|{{Relic|Neo N12}}
+|- data-rowid="AxiS7"
+|{{Relic|Axi S7}}
+|-
+|}
+|<div class="negTextIcon" style="font-size:3em;margin:27vmin auto;">☒</div>
+|-
+|
+{| class="wikitable" style="text-align:center;width:15vmin;margin:0 auto"
+! style="text-align:center;"|<span class="basic-tooltip" title="￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣\nBelow are the past Start Dates">2026-08-06</span>
+|-
+|2025-06-05
+|-
+|}
+|
+{| class="wikitable" style="text-align:center;width:15vmin;margin:0 auto"
+! style="text-align:center;"|<span class="basic-tooltip" title="￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣￣\nBelow are the past End Dates">2026-09-03</span>
+|-
+|2025-07-03
+|-
+|}
+|data-sort-value="Dual Revenant Baruuk" style="display: block;padding-top: 3vmin;"|
+<tabber>
+|-|Revenant & Baruuk=
+{| border="1" cellpadding="0" cellspacing="0" data-tableid="CollectedPrimes" class="article-table lighttable sortable" style="text-align:center; font-size:.9em;; margin:0 auto; border-collapse: separate;"
+! style="text-align:center;width:30vmin;"|Item Name
+! style="text-align:center;width:20vmin;"|Item Type
+! style="text-align:center;width:10vmin;"|{{Resource|Regal Aya}}
+|- data-rowid="BaruukPrime"
+|{{WF|Baruuk Prime}}
+|Warframe
+|3
+|- data-rowid="RevenantPrime"
+|{{WF|Revenant Prime}}
+|Warframe
+|3
+|- data-rowid="AfurisPrime"
+|{{Weapon|Afuris Prime}}
+|Weapon (Secondary)
+|2
+|- data-rowid="CobraCranePrime"
+|{{Weapon|Cobra & Crane Prime}}
+|Weapon (Melee)
+|2
+|- data-rowid="PhantasmaPrime"
+|{{Weapon|Phantasma Prime}}
+|Weapon (Primary)
+|2
+|- data-rowid="TatsuPrime"
+|{{Weapon|Tatsu Prime}}
+|Weapon (Melee)
+|2
+|- data-rowid="AsilaPrimeSyandana"
+|[[Asila Prime Syandana]]
+|Accessory
+|2
+|- data-rowid="AurimusPrimeSyandana"
+|[[Aurimus Prime Syandana]]
+|Accessory
+|2
+|- data-rowid="BaruukPrimeMandala"
+|[[Decorations/Orbiter Decorations|Baruuk Prime Mandala]]
+|Accessory
+|1
+|- data-rowid="VaaditumPrimeEphemera"
+|[[Vaaditum Prime Ephemera]]
+|Accessory
+|2
+|- data-rowid="VetalaPrimeArmor"
+|[[Armor (Cosmetic)#Prime Access/Resurgence Exclusives|Vetala Prime Armor]]
+|Accessory
+|2
+|- class="sortbottom nohighlight"
+| scope="row" colspan="2"| Total
+| 23
+|- class="sortbottom nohighlight"
+| scope="row" colspan="2"| Bundled Total
+| 10
+|}
+
+|-|Revenant=
+{| border="1" cellpadding="0" cellspacing="0" data-tableid="CollectedPrimes" class="article-table lighttable sortable" style="text-align:center; font-size:.9em;; margin:0 auto; border-collapse: separate;"
+! style="text-align:center;width:30vmin;"|Item Name
+! style="text-align:center;width:20vmin;"|Item Type
+! style="text-align:center;width:10vmin;"|{{Resource|Regal Aya}}
+|- data-rowid="RevenantPrime"
+|{{WF|Revenant Prime}}
+|Warframe
+|3
+|- data-rowid="PhantasmaPrime"
+|{{Weapon|Phantasma Prime}}
+|Weapon (Primary)
+|2
+|- data-rowid="TatsuPrime"
+|{{Weapon|Tatsu Prime}}
+|Weapon (Melee)
+|2
+|- data-rowid="AurimusPrimeSyandana"
+|[[Aurimus Prime Syandana]]
+|Accessory
+|2
+|- data-rowid="VetalaPrimeArmor"
+|[[Armor (Cosmetic)#Prime Access/Resurgence Exclusives|Vetala Prime Armor]]
+|Accessory
+|2
+|- class="sortbottom nohighlight"
+| scope="row" colspan="2"| Total
+| 11
+|- class="sortbottom nohighlight"
+| scope="row" colspan="2"| Bundled Total
+| 6
+|}
+
+|-|Baruuk=
+{| border="1" cellpadding="0" cellspacing="0" data-tableid="CollectedPrimes" class="article-table lighttable sortable" style="text-align:center; font-size:.9em;; margin:0 auto; border-collapse: separate;"
+! style="text-align:center;width:30vmin;"|Item Name
+! style="text-align:center;width:20vmin;"|Item Type
+! style="text-align:center;width:10vmin;"|{{Resource|Regal Aya}}
+|- data-rowid="BaruukPrime"
+|{{WF|Baruuk Prime}}
+|Warframe
+|3
+|- data-rowid="AfurisPrime"
+|{{Weapon|Afuris Prime}}
+|Weapon (Secondary)
+|2
+|- data-rowid="CobraCranePrime"
+|{{Weapon|Cobra & Crane Prime}}
+|Weapon (Melee)
+|2
+|- data-rowid="AsilaPrimeSyandana"
+|[[Asila Prime Syandana]]
+|Accessory
+|2
+|- data-rowid="BaruukPrimeMandala"
+|[[Decorations/Orbiter Decorations|Baruuk Prime Mandala]]
+|Accessory
+|1
+|- data-rowid="VaaditumPrimeEphemera"
+|[[Vaaditum Prime Ephemera]]
+|Accessory
+|2
+|- class="sortbottom nohighlight"
+| scope="row" colspan="2"| Total
+| 12
+|- class="sortbottom nohighlight"
+| scope="row" colspan="2"| Bundled Total
+| 6
+|}
+</tabber>
+|
+{| border="1" cellpadding="0" cellspacing="0" data-tableid="CollectedRelics" class="article-table lighttable sortable" style="text-align:left; font-size:.9em;; width:15vmin; margin:0 auto"
+! style="text-align:center;width:10vmin;"|Relics
+|- data-rowid="LithA9"
+|{{Relic|Lith A9}}
+|- data-rowid="LithT13"
+|{{Relic|Lith T13}}
+|- data-rowid="MesoR6"
+|{{Relic|Meso R6}}
+|- data-rowid="NeoP8"
+|{{Relic|Neo P8}}
+|- data-rowid="AxiB9"
+|{{Relic|Axi B9}}
+|- data-rowid="AxiC9"
+|{{Relic|Axi C9}}
+|-
+|}
+|<div class="posTextIcon" style="font-size:3em;margin:27vmin auto;">☑</div>
+|-
+|
+{| class="wikitable" style="text-align:center;width:15vmin;margin:0 auto"
+! style="text-align:center;"|2023-04-06
+|-
+|}
+|
+{| class="wikitable" style="text-align:center;width:15vmin;margin:0 auto"
+! style="text-align:center;"|2023-05-04
+|-
+|}
+|data-sort-value="Dual Mag Rhino" style="display: block;padding-top: 3vmin;"|
+<tabber>
+|-|Mag & Rhino=
+{| border="1" cellpadding="0" cellspacing="0" data-tableid="CollectedPrimes" class="article-table lighttable sortable" style="text-align:center; font-size:.9em;; margin:0 auto; border-collapse: separate;"
+! style="text-align:center;width:30vmin;"|Item Name
+! style="text-align:center;width:20vmin;"|Item Type
+! style="text-align:center;width:10vmin;"|{{Resource|Regal Aya}}
+|- data-rowid="MagPrime"
+|{{WF|Mag Prime}}
+|Warframe
+|3
+|- data-rowid="RhinoPrime"
+|{{WF|Rhino Prime}}

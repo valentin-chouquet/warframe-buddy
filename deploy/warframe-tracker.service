@@ -1,0 +1,42 @@
+# Service systemd — démarre l'app au boot, la redémarre si elle crashe.
+#
+# Installation :
+#   sudo cp deploy/warframe-tracker.service /etc/systemd/system/
+#   (adapte User, WorkingDirectory et le chemin de node ci-dessous à ta machine)
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now warframe-tracker
+#   sudo systemctl status warframe-tracker
+#   journalctl -u warframe-tracker -f       # suivre les logs
+
+[Unit]
+Description=Arsenal Tracker WARFRAME
+After=network.target
+
+[Service]
+Type=simple
+User=hugo
+WorkingDirectory=/home/hugo/warframe-tracker
+ExecStart=/usr/bin/node server.mjs
+
+# --- Configuration de déploiement (voir .env.example) ---
+Environment=PORT=3000
+Environment=TRUST_PROXY=1
+Environment=SECURE_COOKIES=1
+
+Restart=on-failure
+RestartSec=3
+
+# --- Durcissement du process (bac à sable systemd) ---
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+# L'app a besoin d'écrire dans data/ (base SQLite + cache images).
+ReadWritePaths=/home/hugo/warframe-tracker/data
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+
+[Install]
+WantedBy=multi-user.target

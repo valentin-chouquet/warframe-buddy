@@ -1,0 +1,53 @@
+name: warframe-tracker
+
+# docker-compose.yml — Stack complet : app Node + Caddy (HTTPS automatique).
+#
+# Démarrage :
+#   1. Renseigne SITE_ADDRESS (ton sous-domaine DuckDNS) et ACME_EMAIL dans .env
+#      (voir .env.example), et pointe le sous-domaine vers l'IP du serveur.
+#   2. Assure-toi que data/warframe-tracker.db existe (ta base peuplée).
+#   3. docker compose up -d --build
+#
+# Caddy obtient/renouvelle un VRAI certificat Let's Encrypt tout seul et redirige
+# HTTP→HTTPS. L'app n'est PAS exposée directement : seul Caddy publie les ports 80/443.
+
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    init: true                       # PID 1 propre (signaux + reaping des zombies)
+    # L'app tourne sous cet uid:gid ; il DOIT correspondre au propriétaire de ./data
+    # (sinon SQLite ouvre la base en lecture seule). Mets APP_UID/APP_GID dans .env à
+    # la valeur de `id -u`/`id -g` du compte qui possède le dossier sur le serveur.
+    # Défaut 1000 = l'utilisateur `node` de l'image (cas d'une base créée par le conteneur).
+    user: "${APP_UID:-1000}:${APP_GID:-1000}"
+    environment:
+      - TRUST_PROXY=1                 # derrière Caddy : on lit X-Forwarded-Proto/-For
+      - SECURE_COOKIES=1              # cookies Secure (le trafic public est en HTTPS)
+      # Anti-bot Cloudflare Turnstile sur l'inscription. Sitekey (publique) ET secret
+      # requis pour l'activer ; vides → désactivé (l'inscription marche sans défi).
+      - TURNSTILE_SITEKEY=${TURNSTILE_SITEKEY:-}
+      - TURNSTILE_SECRET=${TURNSTILE_SECRET:-}
+    volumes:
+      - ./data:/app/data             # base SQLite + cache images (persistant, sauvegardable)
+    # Durcissement : système de fichiers en lecture seule, sauf /app/data (le volume)
+    # et /tmp. L'app n'écrit nulle part ailleurs.
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    expose:
+      - "3000"                        # visible des autres conteneurs, pas de l'hôte
+    container_name: warframe-tracker-app
+    networks:
+      - default
+      - edge
+
+  # NB : l'enrichissement du catalogue (`scripts/enrich-official.mjs`) se lance
+  # directement dans le conteneur app, qui embarque lzma — voir le README :
+  #   docker compose exec -T app node --experimental-sqlite scripts/enrich-official.mjs
+
+networks:
+  edge:
+    external: true

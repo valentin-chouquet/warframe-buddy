@@ -1,0 +1,456 @@
+These are mods for Plexus (Railjack) in general.
+* For the Railjack page, see [[Railjack]].
+* To view how these mods affect the Railjack, see [[Plexus]].
+==Integrated==
+<div class="tabber-borderless">
+<tabber>
+Railjack Aura=
+{| class="listtable sortable"
+!Name
+!Description
+!Polarity
+!Max Rank
+!Rarity
+|-
+|{{M|Indomitable Matrix}}
+| -12% Breach Chance<br />+15% Shield Regen during Breach<br />+30% Armor when below 36% Hull
+|{{Pol|Naramon}}
+|5
+|Uncommon
+|-
+|{{M|Ironclad Matrix}}
+| +22.5% Hull and Armor<br />+25.5% Max Shields and Shield Regen
+|{{Pol|Vazarin}}
+|5
+|Uncommon
+|-
+|{{M|Onslaught Matrix}}
+| +15% Turret Damage while 100% Hull<br />20% Chance to Reflect<br />25% Damage while over 80% Shields<br />+6% Battle Mod Efficiency
+|{{Pol|Madurai}}
+|5
+|Uncommon
+|-
+|{{M|Orgone Tuning Matrix}}
+| +22.5% Forge Capacity<br />-15% Forge Cooldown<br />+15% Elemental Resistance<br />+18% Turret Heat Capacity
+|{{Pol|Naramon}}
+|5
+|Uncommon
+|-
+|{{M|Raider Matrix}}
+| +15% Archwing Speed and Damage<br />+24% Archwing Shield and Armor<br />+45% Captured Crewship Speed and Damage
+|{{Pol|Madurai}}
+|5
+|Uncommon
+|}
+
+|-|
+
+Engines=
+{| class="listtable sortable"
+!Name
+!Description
+!Polarity
+!Max Rank
+!Rarity
+|-
+|{{M|Conic Nozzle}}
+| +25.5% Speed
+|{{Pol|Vazarin}}
+|5
+|Rare
+|-
+|{{M|Cruising Speed}}
+| +110% Speed when no enemies within 3000m
+|{{Pol|Naramon}}
+|10
+|Uncommon
+|-
+|{{M|Ion Burn}}
+| +45% Boost Speed
+|{{Pol|Vazarin}}
+|5
+|Common
+|}
+
+|-|
+
+Turrets=
+{| class="listtable sortable"
+!Name
+!Description
+!Polarity
+!Max Rank
+!Rarity
+|-
+|{{M|Crimson Fugue}}
+| +27.5% Turret Damage per enemy destroyed, for 8s (Maximum 5 stacks)
+|{{Pol|Madurai}}
+|10
+|Rare
+|-
+|{{M|Defensive Fire}}
+| +9% Maximum Shields per enemy killed for 10s (Maximum 10 stacks)
+|{{Pol|Vazarin}}
+|5
+|Rare
+|-
+|{{M|Fortifying Fire}}
+| ON CRITICAL HIT: Replenish 3% of Shields
+|{{Pol|Vazarin}}
+|5
+|Rare
+|-
+|{{M|Hyperstrike}}
+| +75% Turret Damage
+|{{Pol|Madurai}}
+|5
+|Common
+|-
+|{{M|Predator}}
+| +50% Turret Critical Chance
+|{{Pol|Madurai}}
+|5
+|Uncommon
+|-
+|{{M|Protective Shots}}
+| +30% Turret Damage when Shields are above 75%
+|{{Pol|Madurai}}
+|5
+|Uncommon
+|-
+|{{M|Section Density}}
+| +50% Turret Critical Damage
+|{{Pol|Madurai}}
+|5
+|Uncommon
+|-
+|{{M|Turret Velocity}}
+| +25.3% Turret Range<br />+55% Turret Projectile Speed
+|{{Pol|Madurai}}
+|10
+|Rare
+|-
+|{{M|Waveband Disruptor}}
+| +51% chance for Turret Critical Hits to ignore enemy Shields
+|{{Pol|Madurai}}
+|5
+|Uncommon
+|}
+
+|-|
+
+Faction=
+{| class="listtable sortable"
+!Name
+!Description
+!Polarity
+!Max Rank
+!Rarity
+|-
+|{{M|Granum's Nemesis}}
+| x1.27 Turret Damage vs Corpus
+|{{Pol|Madurai}}
+|5
+|Rare
+|-
+|{{M|Sentient Scalpel}}
+| x1.27 Turret Damage vs Sentients
+|{{Pol|Madurai}}
+|5
+|Rare
+|-
+|{{M|Worm's Torment}}
+| x1.27 Turret Damage vs Grineer
+|{{Pol|Madurai}}
+|5
+|Rare
+|}
+
+|-|
+
+Ordnance=
+{| class="listtable sortable"
+!Name
+!Description
+!Polarity
+!Max Rank
+!Rarity
+|-
+|{{M|Ordnance Cheap Shot}}
+| Ordnance weapons have a +60% chance to not consume Munitions
+|{{Pol|Naramon}}
+|5
+|Rare
+|-
+|{{M|Ordnance Velocity}}
+| +60% Ordnance Projectile Speed
+|{{Pol|Madurai}}
+|5
+|Rare
+|-
+|{{M|Overloader}}
+| +50% Maximum Ordnance Munitions
+|{{Pol|Naramon}}
+|3
+|Common
+|-
+|{{M|Quicklock}}
+| -75% Ordnance Lock-On Time
+|{{Pol|Naramon}}
+|5
+|Common
+|-
+|{{M|Ripload}}
+| -42% Ordnance Reload Time
+|{{Pol|Naramon}}
+|5
+|Common
+|-
+|{{M|Scourging Warheads}}
+| 51% chance for Ordnance to ignore enemy Shields
+|{{Pol|Madurai}}
+|5
+|Uncommon
+|-
+|{{M|Warhead}}
+| +100% Ordnance Damage
+|{{Pol|Madurai}}
+|10
+|Uncommon
+|}
+
+|-|
+
+Artillery=
+{| class="listtable sortable"
+!Name
+!Description
+!Polarity
+!Max Rank
+!Rarity
+|-
+|{{M|Artillery Cheap Shot}}
+| Forward Artillery has a +60% chance to not consume Dome Charges
+|{{Pol|Naramon}}
+|5
+|Rare
+|-
+|{{M|Forward Artillery}}
+| +100% Forward Artillery Damage
+|{{Pol|Madurai}}
+|5
+|Rare
+|}
+
+|-|
+
+Forge=
+{| class="listtable sortable"
+!Name
+!Description
+!Polarity
+!Max Rank
+!Rarity
+|-
+|{{M|Revo Reducer}}
+| -40.5% Omni Revolite Consumption
+|data-sort-value="Naramon"|{{Pol|Naramon}}
+|5
+|Rare
+|}
+</tabber>
+</div>
+
+==Battle==
+<div class="tabber-borderless">
+<tabber>
+Defensive=
+{| class="listtable sortable"
+!Name
+!Description
+!Polarity
+!Max Rank
+!Rarity
+|-
+|{{M|Blackout Pulse}}
+| Electro-Magnetic Pulse that damages enemies and disables them temporarily.
+| Universal
+|10
+|Rare
+|-
+|{{M|Countermeasures}}
+| Flares that distract enemy guided projectiles.
+| Universal
+|3
+|Common
+|-
+|{{M|Munitions Vortex}}
+| Vortex that absorbs incoming fire and detonates, releasing damage.
+| Universal
+|5
+|Uncommon
+|}
+
+|-|
+
+Offensive=
+{| class="listtable sortable"
+!Name
+!Description
+!Polarity
+!Max Rank
+!Rarity
+|-
+|{{M|Particle Ram}}
+| Railjack Ram that deals damage to anything it touches when moving forward.
+| Universal
+|10
+|Rare
+|-
+|{{M|Shatter Burst}}
+| Delivers a barrage of explosions across a large area.
+| Universal
+|5
+|Common
+|-
+|{{M|Tether}}
+| Ensnares enemies, increasing vulnerability to Railjack weaponry.
+| Universal
+|5
+|Uncommon
+|}
+
+|-|
+
+Super=
+{| class="listtable sortable"
+!Name
+!Description
+!Polarity
+!Max Rank
+!Rarity
+|-
+|{{M|Phoenix Blaze}}
+| Wreathes the Railjack in fire, increasing Turret Damage and Speed.
+| Universal
+|10
+|Uncommon
+|-
+|{{M|Seeker Volley}}
+| Fires a volley of homing missiles.
+| Universal
+|10
+|Uncommon
+|-
+|{{M|Void Hole}}
+| A black hole that draws in enemies, dealing damage.
+| Universal
+|10
+|Rare
+|}
+</tabber>
+</div>
+
+==Tactical==
+<div class="tabber-borderless">
+<tabber>
+Defensive=
+{| class="listtable sortable"
+!Name
+!Description
+!Polarity
+!Max Rank
+!Rarity
+|-
+|{{M|Breach Quanta}}
+| Temporarily stall Hull Breach for 45s<br />Cooldown: 300s
+| Universal
+|5
+|Common
+|-
+|{{M|Form Up}}
+| Recall all Crew Members to the Railjack and Heal them for 75%<br />Cooldown: 240s
+| Universal
+|5
+|Uncommon
+|-
+|{{M|Squad Renew}}
+| Heal all Railjack squad members by 75%.<br />Cooldown: 300s
+| Universal
+|5
+|Rare
+|-
+|{{M|Intruder Stasis}}
+| Freeze all Enemy Boarding Parties for 35s<br />Cooldown: 300s
+| Universal
+|5
+|Uncommon
+|}
+
+|-|
+
+Offensive=
+{| class="listtable sortable"
+!Name
+!Description
+!Polarity
+!Max Rank
+!Rarity
+|-
+|{{M|Battle Stations}}
+| Boost Turret Damage by 65% for 26s<br />Cooldown: 240s
+| Universal
+|5
+|Uncommon
+|-
+|{{M|Death Blossom}}
+| Turret Cooldowns removed for 25s<br />Cooldown: 300s
+| Universal
+|5
+|Rare
+|}
+
+|-|
+
+Super=
+{| class="listtable sortable"
+!Name
+!Description
+!Polarity
+!Max Rank
+!Rarity
+|-
+|{{M|Battle Forge}}
+| Reduce Forge Cooldown by 100s<br />Cooldown: 480s
+| Universal
+|5
+|Uncommon
+|-
+|{{M|Fire Suppression}}
+| Extinquish 1 fire<br />Cooldown: 230s
+| Universal
+|5
+|Common
+|-
+|{{M|Flow Burn}}
+| +38% Speed and Boost Speed for 13s<br />Cooldown: 240s
+| Universal
+|10
+|Uncommon
+|-
+|{{M|Void Cloak}}
+| Cloak from Enemies for 35s<br />Engine Speed reduced to 30%<br />Cooldown: 120s
+| Universal
+|5
+|Common
+|}
+</tabber>
+</div>
+
+==See Also==
+*[[Archwing Mods]]
+*[[Archgun Mods]]
+*[[Archmelee Mods]]
+{{ModNav}}
+[[Category:Mods]]
+[[Category:Plexus Mods]]

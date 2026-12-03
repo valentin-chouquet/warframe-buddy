@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 64" role="img" aria-label="Warframe Buddy">
+  <!-- Lockup = marque + nom. Le nom fait PARTIE du logo (plus de <h1> à côté dans la
+       topbar). `textLength` + lengthAdjust="spacing" figent la largeur du wordmark :
+       le tracking s'ajuste tout seul et le lockup ne déborde jamais, quelle que soit la
+       police réellement disponible (Inter absente → system-ui, largeur identique). -->
+  <defs>
+    <linearGradient id="wbGoldL" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8c870"/>
+      <stop offset="1" stop-color="#7a6020"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="29" fill="none" stroke="url(#wbGoldL)" stroke-width="2"/>
+  <rect x="12.5" y="12.5" width="39" height="39" fill="none" stroke="#c8a040" stroke-width="1" opacity=".4"/>
+  <path d="M13 46C15 32 21 24 29.5 19.5" fill="none" stroke="#c8a040" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+  <path d="M51 46C49 32 43 24 34.5 19.5" fill="none" stroke="#c8a040" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+  <path d="M32 8C41 21 43 34 32 52 21 34 23 21 32 8Z" fill="url(#wbGoldL)"/>
+  <path d="M32 16.5C36 25 37 34 32 43.5 27 34 28 25 32 16.5Z" fill="#cfe4ea" opacity=".9"/>
+  <g fill="#c8a040">
+    <circle cx="32" cy="3" r="2.2"/>
+    <circle cx="32" cy="61" r="2.2"/>
+    <circle cx="3" cy="32" r="2.2"/>
+    <circle cx="61" cy="32" r="2.2"/>
+  </g>
+  <g font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="700">
+    <text x="80" y="39" textLength="120" lengthAdjust="spacing" fill="#e8d8a8">WARFRAME</text>
+    <text x="208" y="39" textLength="78" lengthAdjust="spacing" fill="#c8a040">BUDDY</text>
+  </g>
+</svg>

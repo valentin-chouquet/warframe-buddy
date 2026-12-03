@@ -1,0 +1,14 @@
+# Ce qui ne doit PAS entrer dans l'image.
+# data/ est exclu : la base et le cache d'images sont fournis via un volume monté,
+# pour ne pas figer de données mutables (ni de comptes) dans l'image.
+data/
+node_modules/
+.git/
+.gitignore
+*.log
+.env
+deploy/
+README.md
+Dockerfile
+.dockerignore
+docker-compose.yml

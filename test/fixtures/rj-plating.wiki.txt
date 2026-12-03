@@ -1,0 +1,73 @@
+<section begin=tierlist />
+<div class="tabbertab"><tabber>
+|-|Plating Mk III=
+{| class="listtable" style="font-size: 85%"
+! style="width:24%;" |
+! style="width:19%;" | [[File:HouseSigma.png|18px]] Sigma
+! style="width:19%;" | [[File:HouseLavan.png|18px]] Lavan
+! style="width:19%;" | [[File:HouseVidar.png|18px]] Vidar
+! style="width:19%;" | [[File:HouseZetki.png|18px]] Zetki
+|-
+! style="text-align: right; padding-right: 5px;" | Hull (Health)
+| 2450 || {{Text|DarkGreen|4500 - 6000}} || {{Text|Crimson|3300 - 4400}} || {{Text|Chocolate|3600 - 4800}}
+|-
+! style="text-align: right; padding-right: 5px;" | Armor
+| 1625 || {{Text|Crimson|2150 - 2688}} || {{Text|DarkGreen|2950 - 3688}} || {{Text|Chocolate|2350 - 2938}}
+|-
+! style="text-align: right; padding-right: 5px;" | Effective Health
+| 15721 || {{Text|DarkGreen|36750 - 59760}} || {{Text|Chocolate|35750 - 58491}} || {{Text|Crimson|31800 - 51808}}
+|-
+|}
+|-|Plating Mk II=
+{| class="listtable" style="font-size: 85%"
+! style="width:24%;" |
+! style="width:19%;" | [[File:HouseSigma.png|18px]] Sigma
+! style="width:19%;" | [[File:HouseLavan.png|18px]] Lavan
+! style="width:19%;" | [[File:HouseVidar.png|18px]] Vidar
+! style="width:19%;" | [[File:HouseZetki.png|18px]] Zetki
+|-
+! style="text-align: right; padding-right: 5px;" | Hull (Health)
+| 1750 || {{Text|DarkGreen|3350 - 5025}} || {{Text|Crimson|2550 - 3825}} || {{Text|Chocolate|2750 - 4125}}
+|-
+! style="text-align: right; padding-right: 5px;" | Armor
+| 1300 || {{Text|Crimson|1775 - 2367}} || {{Text|DarkGreen|2375 - 3167}} || {{Text|Chocolate|1925 - 2567}}
+|-
+! style="text-align: right; padding-right: 5px;" | Effective Health
+| 9333 || {{Text|DarkGreen|23171 - 44672}} || {{Text|Chocolate|22737 - 44204}} || {{Text|Crimson|20396 - 39421}}
+|}
+|-|Plating Mk I=
+{| class="listtable" style="font-size: 85%"
+! style="width:24%;" |
+! style="width:19%;" | [[File:HouseSigma.png|18px]] Sigma
+! style="width:19%;" | [[File:HouseLavan.png|18px]] Lavan
+! style="width:19%;" | [[File:HouseVidar.png|18px]] Vidar
+! style="width:19%;" | [[File:HouseZetki.png|18px]] Zetki
+|-
+! style="text-align: right; padding-right: 5px;" |  Hull (Health)
+| 1350 || {{Text|DarkGreen|2200 - 4400}} || {{Text|Crimson|1800 - 3600}} || {{Text|Chocolate|1900 - 3800}}
+|-
+! style="text-align: right; padding-right: 5px;" | Armor
+| 975 || {{Text|Crimson|1400 - 2100}} || {{Text|DarkGreen|1800 - 2700}} || {{Text|Chocolate|1500 - 2250}}
+|-
+! style="text-align: right; padding-right: 5px;" | Effective Health
+| 5737 || {{Text|DarkGreen|12467 - 35200}} || {{Text|Chocolate|12600 - 36000}} || {{Text|Crimson|11400 - 32300}}
+|-
+|}
+<references/>
+|-|Plating=
+{| class="listtable" style="font-size: 85%; width: 43%;"
+! style="width: 56%" |
+! style="width: 44%" | [[File:HouseSigma.png|18px]] Sigma
+|-
+! style="text-align: right; padding-right: 5px;" | Hull (Health)
+| 1050
+|-
+! style="text-align: right; padding-right: 5px;" | Armor
+| 650
+|-
+! style="text-align: right; padding-right: 5px;" | Effective Health
+| 3325
+|-
+|}
+</tabber></div>
+<references group="Based on trends of other armor values, Max armor is 2x the minimum amount. but highest value has only been updated to 3384" /><section end="tierlist" />

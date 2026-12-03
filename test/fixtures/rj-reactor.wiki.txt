@@ -1,0 +1,108 @@
+<section begin=tierlist />
+<div class="tabbertab"><tabber>
+|-|Reactor Mk III=
+{| class="listtable" style="font-size: 85%"
+! style="width:24%;" |
+! style="width:19%;" | [[File:HouseSigma.png|18px]] Sigma
+! style="width:19%;" | [[File:HouseLavan.png|18px]] Lavan
+! style="width:19%;" | [[File:HouseVidar.png|18px]] Vidar
+! style="width:19%;" | [[File:HouseZetki.png|18px]] Zetki
+|-
+! style="text-align: right; padding-right: 5px;" | Duration
+| 15% || {{Text|DarkGreen|40-60%}} || {{Text|Chocolate|20-40%}} || {{Text|Crimson|0%}}
+|-
+! style="text-align: right; padding-right: 5px;" | Range
+| 15% || {{Text|Crimson|0%}} || {{Text|DarkGreen|40-60%}} || {{Text|Chocolate|20-40%}}
+|-
+! style="text-align: right; padding-right: 5px;" | Strength
+| 15% || {{Text|Chocolate|20-40%}} || {{Text|Crimson|0%}}  || {{Text|DarkGreen|40-60%}}
+|-
+|}
+|-|Reactor Mk II=
+{| class="listtable" style="font-size: 85%"
+! style="width:24%;" |
+! style="width:19%;" | [[File:HouseSigma.png|18px]] Sigma
+! style="width:19%;" | [[File:HouseLavan.png|18px]] Lavan
+! style="width:19%;" | [[File:HouseVidar.png|18px]] Vidar
+! style="width:19%;" | [[File:HouseZetki.png|18px]] Zetki
+|-
+! style="text-align: right; padding-right: 5px;" | Duration
+| 0% || {{Text|DarkGreen|50-80%}} || {{Text|Crimson|0%}} || {{Text|Crimson|0%}}
+|-
+! style="text-align: right; padding-right: 5px;" | Range
+| 0% || {{Text|Crimson|0%}} || {{Text|DarkGreen|50-80%}} || {{Text|Crimson|0%}}
+|-
+! style="text-align: right; padding-right: 5px;" | Strength
+| 25% || {{Text|Crimson|0%}} || {{Text|Crimson|0%}} || {{Text|DarkGreen|50-80%}}
+|}
+|-|Reactor Mk I=
+{| class="listtable" style="font-size: 85%"
+! style="width:24%;" |
+! style="width:19%;" | [[File:HouseSigma.png|18px]] Sigma
+! style="width:19%;" | [[File:HouseLavan.png|18px]] Lavan
+! style="width:19%;" | [[File:HouseVidar.png|18px]] Vidar
+! style="width:19%;" | [[File:HouseZetki.png|18px]] Zetki
+|-
+! style="text-align: right; padding-right: 5px;" | Duration
+| 20% || {{Text|DarkGreen|20-40%}} || {{Text|Crimson|0%}} || {{Text|Crimson|0%}}
+|-
+! style="text-align: right; padding-right: 5px;" | Range
+| 0% || {{Text|Crimson|0%}} || {{Text|DarkGreen|20-40%}} || {{Text|Crimson|0%}}
+|-
+! style="text-align: right; padding-right: 5px;" | Strength
+| 0% || {{Text|Crimson|0%}} || {{Text|Crimson|0%}} || {{Text|DarkGreen|20-40%}}
+|-
+|}
+|-|Reactor=
+{| class="listtable" style="font-size: 85%; width: 43%;"
+! style="width: 56%" |
+! style="width: 44%" | [[File:HouseSigma.png|18px]] Sigma
+|-
+! style="text-align: right; padding-right: 5px;" | Duration
+| 0%
+|-
+! style="text-align: right; padding-right: 5px;" | Range
+| 0%
+|-
+! style="text-align: right; padding-right: 5px;" | Strength
+| 0%
+|-
+|}
+</tabber></div>
+<section end=tierlist />
+<section begin=traits />
+{|class="listtable sortable"
+|-
+! style="width:11%;" | House
+! style="width:13%;" | Component
+! style="width:75%;" | Trait
+|-
+| [[File:HouseLavan.png|16px]] Lavan
+| Reactor
+| Equipping Lavan Hull Plating increases max Shields by 25%.
+|-
+| [[File:HouseLavan.png|16px]] Lavan
+| Reactor
+| Tenno gain 50% Damage increase for 5s after being launched from the Slingshot
+|-
+| [[File:HouseVidar.png|16px]] Vidar
+| Reactor
+| +100% damage immunity duration after a Major Breach is repaired
+|-
+| [[File:HouseVidar.png|16px]] Vidar
+| Reactor
+| Tenno gain 50% Speed Boost for 5s when deploying their Archwing
+|-
+| [[File:HouseZetki.png|16px]] Zetki
+| Reactor
+| 50% chance that an Electric Hazard will repair automatically after 5s
+|-
+| [[File:HouseZetki.png|16px]] Zetki
+| Reactor
+| 50% chance that a Fire Hazard will repair automatically after 5s
+|-
+| [[File:HouseZetki.png|16px]] Zetki
+| Reactor
+| 50% chance that an Ice Hazard will repair automatically after 5s
+|}
+<section end=traits />

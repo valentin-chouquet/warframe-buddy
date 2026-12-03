@@ -1,0 +1,1228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Warframe Buddy — track your WARFRAME arsenal: warframes, weapons, companions, builds, Helminth, Railjack, tasks and goals.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#080704">
+<title>Warframe Buddy</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="48x48">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/app/icon-180.png">
+<!-- Précharge le graphe de modules en parallèle plutôt qu'en cascade (le navigateur
+     découvre sinon chaque import au fil du parsing). core.mjs = feuille commune ; les
+     modules d'onglet lourds sont chargés à la demande (import dynamique dans app.js). -->
+<link rel="modulepreload" href="/app.js">
+<link rel="modulepreload" href="/js/core.mjs">
+</head>
+<body>
+
+<noscript><p class="noscript-note">Warframe Buddy needs JavaScript enabled to run.</p></noscript>
+
+<!-- ===== SHARED BUILD (public, read-only ; #build=<token>) ===== -->
+<div id="shareView" class="shareview" hidden>
+  <div class="shareview-card">
+    <div class="shareview-eyebrow"><span class="shareview-relay"></span>Tenno transmission · shared build</div>
+    <header class="shareview-head">
+      <div class="modal-img" id="shareImg"></div>
+      <div class="shareview-id">
+        <h2 id="shareTitle"></h2>
+        <p class="modal-meta" id="shareMeta"></p>
+        <p class="shareview-owner" id="shareOwner"></p>
+      </div>
+    </header>
+    <div id="shareBody" class="pbuild-body"></div>
+    <footer class="shareview-foot">
+      <a id="shareOpenApp" class="btn" href="/">Open Warframe Buddy →</a>
+    </footer>
+  </div>
+</div>
+
+<!-- ===== AUTHENTICATION SCREEN ===== -->
+<div id="auth" class="auth" hidden>
+  <div class="auth-card">
+    <div class="auth-brand"><img src="/icons/logo.svg" alt="Warframe Buddy" width="292" height="64"></div>
+    <p class="auth-tag" id="authTag">Track your WARFRAME progression. Log in to find your arsenal.</p>
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-mode="login">Login</button>
+      <button class="auth-tab" data-mode="register">Create account</button>
+    </div>
+    <div class="auth-form">
+      <label class="field"><span>Username</span>
+        <input type="text" id="authUser" autocomplete="username" placeholder="your username">
+      </label>
+      <label class="field"><span>Password</span>
+        <input type="password" id="authPass" autocomplete="current-password" placeholder="••••••••">
+      </label>
+      <!-- Widget anti-bot Cloudflare Turnstile : affiché uniquement en mode « Create account »
+           et seulement si une clé de site est configurée (cf. app.js). -->
+      <div id="turnstileBox" class="turnstile-box" hidden></div>
+      <p class="auth-guest-note" id="authGuestNote" hidden>Your current progress will be kept and linked to this account.</p>
+      <p class="auth-err" id="authErr" hidden></p>
+      <button class="btn primary block" id="authSubmit">Log in</button>
+      <button class="btn ghost block auth-guest-back" id="authGuestBack" hidden>← Continue as guest</button>
+    </div>
+    <p class="auth-note">Accounts are local to this server. No data is sent elsewhere.</p>
+  </div>
+</div>
+
+<!-- ===== APPLICATION ===== -->
+<div id="app" hidden>
+  <header class="topbar">
+    <!-- Mobile uniquement (≤900px, cf. style.css) : `.tabs` devient un tiroir déroulant sous la
+         topbar plutôt qu'une rangée qui déborderait — ce bouton bascule sa classe `.is-open`. -->
+    <button class="nav-toggle" id="navToggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Menu" aria-controls="tabs">
+      <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+    </button>
+    <h1 class="brand-h1">
+      <button class="brand" id="brandHomeBtn" type="button" data-tip="Home">
+        <img class="brand-logo" src="/icons/logo.svg" alt="Warframe Buddy — home" width="292" height="64">
+      </button>
+    </h1>
+    <nav class="tabs" id="tabs">
+      <button class="tab tab-hidden" data-tab="home"></button>
+      <button class="tab" data-tab="arsenal">Arsenal<span class="tab-dot" id="arsenalNewDot" data-tip="New items" hidden></span></button>
+      <button class="tab" data-tab="railjack">Railjack</button>
+      <button class="tab" data-tab="tasks">Tasks</button>
+      <button class="tab" data-tab="alerts">Alerts<span class="tab-badge" id="bountyAlertsBadge" hidden></span></button>
+      <button class="tab" data-tab="fissures">Fissures<span class="tab-badge" id="fissuresBadge" hidden></span></button>
+      <button class="tab" data-tab="duviri">Duviri</button>
+      <button class="tab" data-tab="syndicates">Syndicates</button>
+      <button class="tab" data-tab="acquisition">Acquisition<span class="tab-dot" id="acquisitionNewDot" data-tip="New items" hidden></span></button>
+      <!-- .tab-hidden : jamais dans la barre (2026-08-28, demandé « dans le dropdown de profil »,
+           cf. #adminMenuBtn) — reste en DOM comme ancre de routage/gate, `activateTab('admin')`
+           lit toujours ce bouton (`hidden` dynamique = admin réel, posé par onLoggedIn). -->
+      <button class="tab tab-hidden" data-tab="admin" id="adminTab" hidden>Admin</button>
+      <!-- Tiroir mobile SEUL (2026-09-19, demandé « mettre le logout dans le menu burger ») :
+           masqué en CSS au-dessus de 900px (le `#logoutBtn` de la topbar suffit là), n'apparaît
+           qu'en bas du tiroir déroulant, séparé des onglets par un filet. -->
+      <button type="button" class="nav-logout" id="navLogoutBtn">
+        <svg class="lo-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h3"/><path d="M16 8l4 4-4 4"/><path d="M20 12H10"/></svg>
+        <span>Log out</span>
+      </button>
+    </nav>
+    <div class="userchip">
+      <!-- Visiteur anonyme sur un dossier public (#players/<pseudo>) : pas de menu profil,
+           juste l'invitation à ouvrir l'app. Bascule par la classe `guest` sur <body>. -->
+      <a class="btn guest-cta" id="guestLogin" href="/">Open Warframe Buddy →</a>
+      <!-- Session invité : proposer de créer un compte pour conserver la progression. -->
+      <button class="btn primary small save-progress-btn" id="saveProgressBtn" hidden>Log in</button>
+      <div class="profile-wrap">
+        <button class="btn ghost small profile-btn" id="profileBtn" aria-haspopup="true" aria-expanded="false">
+          <span class="profile-ava" id="profileAva"></span>
+          <span class="profile-name" id="profileName"></span>
+          <span class="profile-caret">▾</span>
+        </button>
+        <div class="profile-menu" id="profileMenu" hidden>
+          <div class="profile-id">
+            <button type="button" class="profile-id-ava" id="avatarEditBtn" aria-label="Change profile glyph" data-tip="Change glyph">
+              <span class="profile-id-letter" id="avatarEditLetter"></span>
+              <span class="profile-id-edit" aria-hidden="true">✎</span>
+            </button>
+            <div class="profile-id-text">
+              <span class="profile-id-name" id="profileIdName"></span>
+              <span class="profile-id-tag">Tenno Profile</span>
+              <div class="profile-id-stats" id="profileIdStats" hidden></div>
+            </div>
+          </div>
+          <button type="button" class="profile-action" id="importBtn">
+            <span class="pa-ic" aria-hidden="true">⤓</span>
+            <span class="pa-text"><span class="pa-title">Import from profile</span><span class="pa-sub">Tick owned gear from your public profile</span></span>
+            <span class="pa-go" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="profile-action" id="importInvBtn">
+            <span class="pa-ic" aria-hidden="true">⇪</span>
+            <span class="pa-text"><span class="pa-title">Import inventory file</span><span class="pa-sub">Upload a full export — mods, arcanes &amp; rivens included</span></span>
+            <span class="pa-go" aria-hidden="true">›</span>
+          </button>
+          <!-- Répète le dernier scan SANS rouvrir le sélecteur de fichier (2026-09-09, demandé) —
+               masqué tant qu'aucun fichier n'a été scanné dans CETTE session (rien à répéter). -->
+          <button type="button" class="profile-action" id="reimportInvBtn" hidden>
+            <span class="pa-ic" aria-hidden="true">↻</span>
+            <span class="pa-text"><span class="pa-title">Refresh last import</span><span class="pa-sub" id="reimportInvSub">Re-scan the same file</span></span>
+            <span class="pa-go" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="profile-action" id="playersMenuBtn">
+            <span class="pa-ic" aria-hidden="true">☰</span>
+            <span class="pa-text"><span class="pa-title">Players</span><span class="pa-sub">Browse public Tenno profiles</span></span>
+            <span class="pa-go" aria-hidden="true">›</span>
+          </button>
+          <!-- Réservé à l'administrateur (2026-08-28, ex-onglet de la barre principale) : montré/
+               masqué en miroir de #adminTab (onLoggedIn, app.js). -->
+          <button type="button" class="profile-action" id="adminMenuBtn" hidden>
+            <span class="pa-ic" aria-hidden="true">⚙</span>
+            <span class="pa-text"><span class="pa-title">Admin</span><span class="pa-sub">Manage users &amp; catalogue</span></span>
+            <span class="pa-go" aria-hidden="true">›</span>
+          </button>
+          <div class="profile-toggle" id="profilePublicRow">
+            <span class="pa-ic" aria-hidden="true">◎</span>
+            <span class="pa-text"><span class="pa-title">Public profile</span><span class="pa-sub">Let other Tenno view your arsenal, Helminth &amp; Railjack</span></span>
+            <label class="switch energy pt-switch"><input type="checkbox" id="publicToggle"><span></span></label>
+          </div>
+          <div class="profile-toggle" id="profileHideExcalPrimeRow">
+            <span class="pa-ic" aria-hidden="true">✕</span>
+            <span class="pa-text"><span class="pa-title">Hide Excalibur Prime</span><span class="pa-sub">Founders exclusive, no longer obtainable — remove it from your arsenal &amp; counters</span></span>
+            <label class="switch energy pt-switch"><input type="checkbox" id="hideExcalPrimeToggle"><span></span></label>
+          </div>
+          <button type="button" class="profile-action danger" id="wipeDataBtn">
+            <span class="pa-ic" aria-hidden="true">⌫</span>
+            <span class="pa-text"><span class="pa-title">Delete game data</span><span class="pa-sub">Resets everything, keeps your login</span></span>
+            <span class="pa-go" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="profile-action danger" id="deleteAccountBtn">
+            <span class="pa-ic" aria-hidden="true">⊗</span>
+            <span class="pa-text"><span class="pa-title">Delete account</span><span class="pa-sub">Removes your account for good</span></span>
+            <span class="pa-go" aria-hidden="true">›</span>
+          </button>
+        </div>
+      </div>
+      <button class="btn ghost small logout-btn" id="logoutBtn">
+        <svg class="lo-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h3"/><path d="M16 8l4 4-4 4"/><path d="M20 12H10"/></svg>
+        <span>Log out</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Bandeau invité : rappelle que la progression n'est stockée que sur cet appareil et
+       invite à créer un compte. Masqué pour un vrai compte (applyAccountChrome). -->
+  <div id="guestBanner" class="guest-banner" hidden>
+    <span class="gb-ic" aria-hidden="true">☁</span>
+    <span class="gb-text">You're browsing as a <strong>guest</strong> — your progress is saved on this device only. <button type="button" class="gb-link" id="guestBannerLogin">Log in</button> to keep it safe.</span>
+    <button class="gb-dismiss" id="guestBannerX" type="button" aria-label="Dismiss">×</button>
+  </div>
+
+  <main>
+    <!-- HOME -->
+    <section id="view-home" class="view">
+      <div id="homeContainer"></div>
+    </section>
+
+    <!-- ARSENAL -->
+    <section id="view-arsenal" class="view">
+      <div class="subnav" id="arSubNav">
+        <button class="on" data-sub="items">Items<span class="tab-dot" id="itemsNewDot" data-tip="New items" hidden></span></button>
+        <button data-sub="loadouts">Loadouts</button>
+        <button data-sub="helminth">Helminth</button>
+        <button data-sub="mods">Mods</button>
+        <button data-sub="arcanes">Arcanes</button>
+        <button data-sub="liches">Liches</button>
+      </div>
+
+      <div class="ar-pane active" id="arPaneItems" data-sub="items">
+        <div class="statbar" id="statbar"></div>
+        <div class="deck-gap" aria-hidden="true"></div>
+        <div class="deck" id="deck">
+          <div class="deck-search">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            <input type="search" id="search" placeholder="Search for an item…" autocomplete="off">
+            <span class="deck-count" id="deckCount"></span>
+            <button type="button" class="deck-import-btn" id="catalogImportBtn" data-tip="Import a build from a screenshot — the item is detected automatically" aria-label="Import a build from a screenshot"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 2 7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg> Import build</button>
+            <input type="file" id="catalogImportFile" accept="image/*" hidden>
+          </div>
+
+          <div class="deck-modules">
+            <div class="deck-row">
+            <div class="mod">
+              <div class="mod-label"><span class="mod-bar"></span><span>Type</span></div>
+              <div class="pillrow" id="filterSlot">
+                <button class="on" data-v="">All</button>
+                <button data-v="Warframe">Warframes</button>
+                <button data-v="Weapon">Weapons</button>
+                <button data-v="Companion">Companions</button>
+                <button data-v="Archwing">Archwing</button>
+                <button data-v="Necramech">Necramech</button>
+                <button data-v="Modular">Modular</button>
+              </div>
+            </div>
+            <div class="mod is-collapsible is-wide-1 is-empty" id="fdModWeaponType">
+              <div class="mod-label"><span class="mod-bar"></span><span>Weapon</span></div>
+              <div class="pillrow" id="filterWeaponType">
+                <button class="on" data-v="">All types</button>
+              </div>
+            </div>
+            <div class="mod is-collapsible is-empty" id="fdModCompanionType">
+              <div class="mod-label"><span class="mod-bar"></span><span>Companion</span></div>
+              <div class="pillrow" id="filterCompanionType">
+                <button class="on" data-v="">All types</button>
+              </div>
+            </div>
+            <div class="mod is-collapsible is-wide-2 is-empty" id="fdModModularKind">
+              <div class="mod-label"><span class="mod-bar"></span><span>Kind</span></div>
+              <div class="pillrow" id="filterModularKind">
+                <button class="on" data-v="">All types</button>
+                <button data-v="kitgun">Kitgun</button>
+                <button data-v="amp">Amp</button>
+                <button data-v="zaw">Zaw</button>
+                <button data-v="moa">MOA</button>
+                <button data-v="hound">Hound</button>
+              </div>
+            </div>
+            <div class="mod is-collapsible" id="fdModPrime">
+              <div class="mod-label"><span class="mod-bar"></span><span>Rarity</span></div>
+              <div class="pillrow" id="filterPrime">
+                <button class="on" data-v="">All</button>
+                <button data-v="1">Prime</button>
+                <button data-v="0">Non-Prime</button>
+                <button data-v="unique">Unique</button>
+              </div>
+            </div>
+            </div>
+            <div class="deck-row">
+            <div class="mod is-collapsible" id="fdModOwned">
+              <div class="mod-label"><span class="mod-bar"></span><span>Ownership</span></div>
+              <div class="pillrow" id="filterOwned">
+                <button class="on" data-v="">All</button>
+                <button data-v="1">Owned</button>
+                <button data-v="0">Missing</button>
+                <button data-v="configured">Configured</button>
+              </div>
+            </div>
+            <div class="mod">
+              <div class="mod-label"><span class="mod-bar"></span><span>Build</span></div>
+              <div class="pillrow" id="filterConfigStatus">
+                <button class="on" data-v="">All</button>
+                <button data-v="to_build">To Build</button>
+                <button data-v="in_progress">In Progress</button>
+                <button data-v="auto_import">Auto imported</button>
+                <button data-v="needs_update">Needs update</button>
+                <button data-v="done">Done</button>
+              </div>
+            </div>
+            <div class="mod extras is-collapsible" id="fdModExtras">
+              <div class="mod-label"><span class="mod-bar"></span><span>Extras</span></div>
+              <div class="switchrow" id="filterSwitches">
+                <label class="xswitch"><input type="checkbox" id="filterHelminth"><span></span>With Helminth</label>
+                <label class="xswitch"><input type="checkbox" id="filterShards"><span></span>With Archon shards</label>
+                <label class="xswitch"><input type="checkbox" id="filterIncarnon"><span></span>With Incarnon</label>
+              </div>
+            </div>
+            </div>
+          </div>
+
+          <div class="deck-foot">
+            <div class="active-set" id="activeSet"><span class="lbl">Active</span><span class="active-ph is-in" id="activePh">— none, showing everything</span></div>
+            <button type="button" class="clear-all" id="clearAll" hidden>Clear all</button>
+          </div>
+        </div>
+        <div class="deck-after" aria-hidden="true"></div>
+        <div class="cards" id="catalog"></div>
+        <p class="empty" id="catalogEmpty" hidden>No item matches the filters.</p>
+      </div>
+
+      <div class="ar-pane" id="arPaneLoadouts" data-sub="loadouts">
+        <div class="section-intro">
+          <h2>Loadouts</h2>
+          <p>Bring gear together the way the Arsenal does: a Warframe, its three weapons, a companion and Operator gear — plus a separate Vehicle preset for Archwing and Necramech, or one Combined preset carrying both at once — saved as named presets. Pin each slot to one of your builds, and the loadout remembers exactly which Config to run.</p>
+        </div>
+        <!-- Warframe/Vehicle/Combined : filtre de VUE, pas une destination (l'URL reste #arsenal/
+             loadouts pour les 3, cf. router.mjs — même esprit que les filtres wf_* persistés en
+             localStorage ailleurs dans l'app) — stylé comme un vrai subnav (sticky compris via
+             wireStickyShadow) mais câblé directement en JS, pas via ROUTE_TABS. -->
+        <div class="subnav" id="loKindNav">
+          <button class="on" data-kind="warframe">Warframe</button>
+          <button data-kind="vehicle">Vehicles</button>
+          <button data-kind="combined">Combined</button>
+        </div>
+        <div class="statbar" id="loadoutStats"></div>
+        <div class="lo-grid" id="loadoutGrid"></div>
+        <p class="empty" id="loadoutEmpty" hidden>No loadout yet. Forge your first preset above.</p>
+      </div>
+
+      <div class="ar-pane" id="arPaneHelminth" data-sub="helminth">
+        <div class="section-intro">
+          <h2>Helminth Abilities</h2>
+          <p>Each non-Prime Warframe can be subsumed. For each, click the ability you extracted from its ability list — this marks it as subsumed automatically. You can also toggle the switch without specifying the ability.</p>
+          <input type="search" id="helminthSearch" placeholder="Search a Warframe or ability…">
+          <div class="helm-filter-row">
+            <div class="seg" id="helminthFilterKind">
+              <button class="on" data-v="">All</button>
+              <button data-v="warframes">Warframes</button>
+              <button data-v="innate">Innate</button>
+            </div>
+            <div class="seg" id="helminthFilterOwned">
+              <button class="on" data-v="">All</button>
+              <button data-v="owned">Subsumed</button>
+              <button data-v="unowned">Not subsumed</button>
+            </div>
+          </div>
+          <p class="count" id="helminthCount"></p>
+        </div>
+        <div class="cards" id="helminthList"></div>
+        <div class="helm-innate-head">
+          <span class="hlogo" aria-hidden="true">⬡</span>
+          <h3>Innate abilities</h3>
+          <p>Unlocked by ranking up the Helminth itself — not by subsuming a Warframe. Once unlocked, each one appears in every Warframe build's Helminth picker.</p>
+          <span class="count" id="helminthInnateCount"></span>
+        </div>
+        <div class="cards" id="helminthInnateList"></div>
+      </div>
+
+      <div class="ar-pane" id="arPaneMods" data-sub="mods">
+        <div class="section-intro">
+          <h2>Mods</h2>
+          <p>Your mod collection. Every mod in the game, sorted by what it fits. Mark each one Owned or Maxed — the rails track how complete each category is.</p>
+        </div>
+        <div class="statbar" id="modsStat"></div>
+        <!-- Signature : rail de complétion par catégorie (filtre + progression, cf. barres orbiter).
+             Le rail porte aussi une tuile « Riven » (dernière) : les rivens ne sont pas des mods du
+             catalogue (pas de fusion_limit/max_stats, table user_riven dédiée) mais partagent la
+             page, à la demande — cliquer la tuile bascule le pane Mods entier sur la collection de
+             rivens (#modsRivenPane) au lieu de filtrer la grille de mods. -->
+        <div class="modx-rail" id="modsRail"></div>
+        <div class="filters" id="modsFilters">
+          <input type="search" id="modsSearch" placeholder="Search a mod…" autocomplete="off" spellcheck="false">
+          <div class="seg" id="modsOwnFilter">
+            <button class="on" data-v="">All</button>
+            <button data-v="owned">Owned</button>
+            <button data-v="missing">Missing</button>
+            <button data-v="maxed">Maxed</button>
+          </div>
+        </div>
+        <div class="modx-grid" id="modsGrid" aria-live="polite"></div>
+        <div class="empty" id="modsEmpty" hidden>No mod matches these filters.</div>
+
+        <!-- Pane Riven : montrée à la place de tout ce qui précède (statbar/rail/filters/grid
+             restent en DOM mais masqués par app.js) quand la tuile Riven du rail est active. Sous-nav
+             interne My Rivens | Dispositions inchangée (état en localStorage seul, pas dans le hash —
+             comme le filtre de catégorie Mods lui-même). -->
+        <div id="modsRivenPane" hidden>
+          <div class="subnav" id="rvSubNav">
+            <button class="on" data-sub="collection">My Rivens</button>
+            <button data-sub="dispositions">Dispositions</button>
+            <input type="search" id="rvSearch" class="rv-search" placeholder="Search a riven by weapon name…" autocomplete="off">
+            <label class="switch energy rv-multi-toggle" id="rvMultiToggle"><input type="checkbox" id="rvMultiOnly"><span></span> Multiple rivens</label>
+            <div class="rv-controls" id="rvDispControls" hidden>
+              <input type="search" class="rv-dsearch" placeholder="Search weapon…" autocomplete="off">
+              <select class="rv-dsort">
+                <option value="disp">Highest disposition</option>
+                <option value="displow">Lowest disposition</option>
+                <option value="name">Name</option>
+                <option value="type">Weapon type</option>
+              </select>
+            </div>
+          </div>
+          <div class="rv-pane active" id="rvPaneCollection" data-sub="collection">
+            <div id="rivensContainer"></div>
+          </div>
+          <div class="rv-pane" id="rvPaneDispositions" data-sub="dispositions">
+            <div class="section-intro">
+              <h2>Dispositions</h2>
+              <p>Every rivenable weapon ranked by disposition — the multiplier that decides how strong its riven rolls can be. Pick a weapon to set the stats you’re hunting and read off the ideal godroll.</p>
+              <p class="hint">Good/bad attribute recommendations are built on the community research of 44bananas#9024 and Xennethkeisere#0717.</p>
+            </div>
+            <div id="rvDispContainer"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Console d'arcanes du jeu, adaptée au site : mêmes filtres (rail = les 9 catégories
+           in-game, « Incomplete » est un état → seg), mêmes compteurs Collected/Upgraded, même
+           tuile (médaillon + nom + losanges de rang). -->
+      <div class="ar-pane" id="arPaneArcanes" data-sub="arcanes">
+        <div class="section-intro">
+          <h2>Arcanes</h2>
+          <p>Your arcane collection, the way the in-game console shows it. Click a tile to collect it, click a diamond to set its rank — the rails track how complete each category is.</p>
+        </div>
+        <div class="statbar" id="arcStat"></div>
+        <div class="modx-rail arcx-rail" id="arcRail"></div>
+        <div class="filters">
+          <input type="search" id="arcSearch" placeholder="Search an arcane…" autocomplete="off" spellcheck="false">
+          <select id="arcSort" class="arcx-sort" aria-label="Sort arcanes">
+            <option value="name">Name</option>
+            <option value="rarity">Rarity</option>
+            <option value="rank">Rank</option>
+          </select>
+          <div class="seg" id="arcOwnFilter">
+            <button class="on" data-v="">All</button>
+            <button data-v="missing">Missing</button>
+            <button data-v="incomplete">Incomplete</button>
+            <button data-v="upgraded">Upgraded</button>
+          </div>
+        </div>
+        <div class="arcx-grid" id="arcGrid" aria-live="polite"></div>
+        <div class="empty" id="arcEmpty" hidden>No arcane matches these filters.</div>
+      </div>
+
+      <!-- Liches déplacé ici depuis son ex-onglet principal (2026-08-28, demandé). -->
+      <div class="ar-pane" id="arPaneLiches" data-sub="liches">
+        <div class="section-intro">
+          <h2>Liches</h2>
+          <p>Every Lich weapon in the game — Kuva Lich, Sister of Parvos and Coda Lich. Tick off the ones you own and log the Valence bonus rolled on each (element and %, up to 60% at max rank) — maxed rolls are highlighted.</p>
+        </div>
+        <div id="lichesContainer"></div>
+      </div>
+    </section>
+
+    <!-- ACQUISITION -->
+    <!-- 2 sous-onglets Codex | Cosmetics (2026-08-29, demandé) : le module de recherche d'origine
+         devient un pane parmi d'autres, même patron que #fiSubNav/#alSubNav (subnav + .ac-pane). -->
+    <section id="view-acquisition" class="view">
+      <div class="subnav" id="acSubNav">
+        <button class="on" data-sub="codex">Codex</button>
+        <button data-sub="cosmetics">Cosmetics<span class="tab-dot" id="cosmeticsNewDot" data-tip="New items" hidden></span></button>
+        <button data-sub="glyphs">Glyphs &amp; Honoria<span class="tab-dot" id="glyphsNewDot" data-tip="New items" hidden></span></button>
+      </div>
+      <div class="ac-pane active" id="acPaneCodex" data-sub="codex">
+        <div class="section-intro">
+          <h2>Acquisition</h2>
+          <p>Look up any Warframe, weapon, companion, part or mod, and see where it drops and how to build it. Type a name to query the archive.</p>
+        </div>
+        <div class="acq-console">
+          <span class="acq-prompt" aria-hidden="true">⌕</span>
+          <input type="search" id="acqSearch" placeholder="Search a Warframe, weapon, mod or part…" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="acq-layout">
+          <div class="acq-results" id="acqResults" hidden></div>
+          <div class="acq-dossier" id="acqDossier">
+            <div class="acq-blank" id="acqBlank">
+              <span class="acq-blank-glyph" aria-hidden="true">◈</span>
+              <p class="acq-blank-t">Query the archive</p>
+              <p class="acq-blank-s">Search above to see where something drops and how to craft it.</p>
+              <div class="acq-examples" id="acqExamples"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ac-pane" id="acPaneCosmetics" data-sub="cosmetics">
+        <div class="section-intro">
+          <h2>Cosmetics</h2>
+          <p>Every obtainable cosmetic in the game — Warframe skins and attachments, Operator/Drifter customization, weapon skins, companion gear, vehicles and more. Sort by type or by how it's obtained.</p>
+        </div>
+        <div class="statbar" id="cosStat"></div>
+        <div class="cos-deck-gap" aria-hidden="true"></div>
+        <div class="cos-deck" id="cosDeck">
+          <div class="deck-search">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            <input type="search" id="cosSearch" placeholder="Search a skin, attachment, frame…" autocomplete="off">
+            <span class="deck-count" id="cosDeckCount"></span>
+          </div>
+          <div class="deck-modules">
+            <div class="deck-row">
+              <div class="mod" id="cosModFamily">
+                <div class="mod-label"><span class="mod-bar"></span><span>Family</span></div>
+                <div class="pillrow" id="cosFilterFamily">
+                  <button class="on" data-v="">All</button>
+                  <button data-v="warframe">Warframe</button>
+                  <button data-v="operator">Operator &amp; Drifter</button>
+                  <button data-v="weapon">Weapons</button>
+                  <button data-v="companion">Companions</button>
+                  <button data-v="vehicle">Vehicles &amp; Mounts</button>
+                  <button data-v="other">Other</button>
+                </div>
+              </div>
+              <div class="mod is-collapsible is-empty" id="cosModKind">
+                <div class="mod-label"><span class="mod-bar"></span><span>Type</span></div>
+                <select id="cosKindSel"><option value="">All types</option></select>
+              </div>
+              <div class="mod" id="cosModAcq">
+                <div class="mod-label"><span class="mod-bar"></span><span>Acquisition</span></div>
+                <select id="cosAcqSel"><option value="">All</option></select>
+              </div>
+              <div class="mod" id="cosModOwned">
+                <div class="mod-label"><span class="mod-bar"></span><span>Ownership</span></div>
+                <div class="pillrow" id="cosFilterOwned">
+                  <button class="on" data-v="">All</button>
+                  <button data-v="1">Owned</button>
+                  <button data-v="0">Missing</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="deck-foot">
+            <div class="active-set" id="cosActiveSet"><span class="lbl">Active</span><span class="active-ph is-in" id="cosActivePh">— none, showing everything</span></div>
+            <button type="button" class="clear-all" id="cosClearAll" hidden>Clear all</button>
+          </div>
+        </div>
+        <div class="cos-deck-after" aria-hidden="true"></div>
+        <div class="cos-grid" id="cosGrid"></div>
+        <p class="empty" id="cosEmpty" hidden>Nothing matches these filters.</p>
+      </div>
+      <div class="ac-pane" id="acPaneGlyphs" data-sub="glyphs">
+        <div class="section-intro">
+          <h2>Glyphs &amp; Honoria</h2>
+          <p>Every profile Glyph and Honoria (cosmetic name title) in the game. Sort by type or ownership and check off what you've already unlocked.</p>
+        </div>
+        <div class="statbar" id="glStat"></div>
+        <div class="gl-deck-gap" aria-hidden="true"></div>
+        <div class="gl-deck" id="glDeck">
+          <div class="deck-search">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            <input type="search" id="glSearch" placeholder="Search a glyph or Honoria…" autocomplete="off">
+            <span class="deck-count" id="glDeckCount"></span>
+          </div>
+          <div class="deck-modules">
+            <div class="deck-row">
+              <div class="mod" id="glModFamily">
+                <div class="mod-label"><span class="mod-bar"></span><span>Family</span></div>
+                <div class="pillrow" id="glFilterFamily">
+                  <button class="on" data-v="">All</button>
+                  <button data-v="glyph">Glyphs</button>
+                  <button data-v="honorific">Honoria</button>
+                </div>
+              </div>
+              <div class="mod is-collapsible is-empty" id="glModKind">
+                <div class="mod-label"><span class="mod-bar"></span><span>Type</span></div>
+                <select id="glKindSel"><option value="">All types</option></select>
+              </div>
+              <div class="mod" id="glModOwned">
+                <div class="mod-label"><span class="mod-bar"></span><span>Ownership</span></div>
+                <div class="pillrow" id="glFilterOwned">
+                  <button class="on" data-v="">All</button>
+                  <button data-v="1">Owned</button>
+                  <button data-v="0">Missing</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="deck-foot">
+            <div class="active-set" id="glActiveSet"><span class="lbl">Active</span><span class="active-ph is-in" id="glActivePh">— none, showing everything</span></div>
+            <button type="button" class="clear-all" id="glClearAll" hidden>Clear all</button>
+          </div>
+        </div>
+        <div class="gl-deck-after" aria-hidden="true"></div>
+        <div class="cos-grid" id="glGrid"></div>
+        <p class="empty" id="glEmpty" hidden>Nothing matches these filters.</p>
+      </div>
+    </section>
+
+    <!-- RAILJACK -->
+    <!-- Ship et Plexus sont DEUX consoles distinctes en jeu (le vaisseau se configure au Dry
+         Dock, le Plexus dans l'Orbiter, entre Navigation et Syndicats) : deux sous-onglets, pas
+         une page à faire défiler. -->
+    <section id="view-railjack" class="view">
+      <div class="section-intro">
+        <h2>Railjack</h2>
+        <p id="rjIntro">Your ship at a glance. Click a station on the hull to fit its armament or post a crew member — pick a role and set competencies, the way you do in the Drydock. Everything saves to your account.</p>
+      </div>
+      <div class="subnav" id="rjSubNav">
+        <button class="on" data-sub="ship">Ship</button>
+        <button data-sub="plexus">Plexus</button>
+      </div>
+      <div class="rj-pane active" id="rjPaneShip" data-sub="ship">
+        <div id="railjackContainer"></div>
+      </div>
+      <div class="rj-pane" id="rjPanePlexus" data-sub="plexus">
+        <div id="rjPlexus"></div>
+      </div>
+    </section>
+
+    <!-- TASKS -->
+    <section id="view-tasks" class="view">
+      <div class="subnav" id="tgSubNav">
+        <button class="on" data-sub="tasks">Tasks</button>
+        <button data-sub="goals">Goals</button>
+      </div>
+      <div class="section-intro">
+        <h2>Tasks &amp; Goals</h2>
+        <p>Your checklist and your roadmap in one place: daily/weekly/cyclical tasks with reset countdowns, and a personal Kanban of next steps (farming targets, builds to make, mastery milestones…).</p>
+      </div>
+
+      <div class="tg-pane active" id="tgPaneTasks" data-sub="tasks">
+        <div class="tasks-filter-row">
+          <div class="seg" id="taskCatFilter">
+            <button class="on" data-cat="">All</button>
+            <button data-cat="daily">Daily</button>
+            <button data-cat="weekly">Weekly</button>
+            <button data-cat="other">Other</button>
+          </div>
+          <label class="switch energy" id="taskShowHiddenLbl"><input type="checkbox" id="taskShowHidden"><span></span> Hidden tasks</label>
+          <label class="switch energy" id="taskHideDoneLbl"><input type="checkbox" id="taskHideDone"><span></span> Hide completed</label>
+        </div>
+        <div class="tasks-toolbar">
+          <button class="btn primary small" id="taskAddBtn">＋ Add custom task</button>
+          <button class="btn ghost small" id="taskNotifBtn">🔔 Enable notifications</button>
+          <div class="tasks-menu">
+            <button class="btn ghost small" id="taskOptsBtn">⋯ Options</button>
+            <div class="tasks-menu-pop" id="taskOptsPop" hidden>
+              <button data-act="reset-daily">↻ Reset Daily checks</button>
+              <button data-act="reset-weekly">↻ Reset Weekly checks</button>
+              <button data-act="reset-all">↻ Reset all checks</button>
+              <button data-act="unhide">👁 Show hidden tasks</button>
+            </div>
+          </div>
+        </div>
+        <div id="tasksContainer"></div>
+      </div>
+
+      <div class="tg-pane" id="tgPaneGoals" data-sub="goals">
+        <div class="tasks-filter-row">
+          <div class="seg" id="goalHorizonFilter">
+            <button class="on" data-v="">Any term</button>
+            <button data-v="short">Short</button>
+            <button data-v="mid">Mid</button>
+            <button data-v="long">Long</button>
+          </div>
+          <button class="btn primary small" id="goalAddBtn">＋ Add goal</button>
+        </div>
+        <div id="goalsContainer"></div>
+        <p class="empty" id="goalsEmpty" hidden>No goal yet. Add your first next step!</p>
+        <div class="goal-history" id="goalsHistory" hidden>
+          <button type="button" class="goal-history-toggle" id="goalsHistoryToggle" aria-expanded="false" aria-controls="goalsHistoryBody">
+            <span class="goal-history-toggle-ic" aria-hidden="true">▸</span>
+            History <span class="count" id="goalsHistoryCount">0</span>
+            <span class="goal-history-hint">Done more than 7 days ago</span>
+          </button>
+          <div class="goal-history-body" id="goalsHistoryBody" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALERTS / BOUNTIES -->
+    <!-- Ex-page unique + jump-nav sticky → vrais sous-onglets routés (2026-08-28, demandé « système
+         de tabs équivalent [à l'Arsenal] »), même patron que #arSubNav/#fiSubNav/#rjSubNav. 3 sous-
+         onglets → 2 (2026-08-29, demandé « fusionner Open World/Arbitration/Bounties dans Alert ») :
+         Cycles = Open Worlds+Arbitration+Bounties (tournent tous les 3, même esprit d'« événement
+         qui cycle » — 2 requêtes /api/alerts+/api/bounties mais 1 seul pane, empilées dans l'ordre
+         canonique OW→Arbitration→Bounties) ; Circuit = Circuit+Void Trader (items/mods, pas un
+         cycle temporel, reste à part). -->
+    <section id="view-alerts" class="view">
+      <div class="section-intro">
+        <h2>Alerts &amp; Bounties</h2>
+        <p id="abIntroText">Open-world cycles (day/night, warm/cold, Fass/Vome), the current Arbitration node (rotating hourly), this week's Circuit rewards (Warframes &amp; Steel Path Incarnon weapons, resetting Monday) and the rotating bounties for the Chrysalith, Sanctum Anatomica &amp; Höllvania.</p>
+      </div>
+      <div class="subnav" id="alSubNav">
+        <button class="on" data-sub="cycles">Cycles &amp; Bounties</button>
+        <button data-sub="bounty-alerts">Bounty Alerts<span class="tab-badge" id="bountyAlertsSubBadge" hidden></span></button>
+        <button data-sub="circuit">Circuit &amp; Void Trader</button>
+      </div>
+      <div class="al-pane active" id="alPaneCycles" data-sub="cycles">
+        <div id="alertsContainer"></div>
+        <div id="bountiesContainer"></div>
+      </div>
+      <div class="al-pane" id="alPaneCircuit" data-sub="circuit">
+        <div id="circuitContainer"></div>
+      </div>
+      <!-- Bounty Alerts (2026-09-13, demandé « onglet dédié au paramétrage d'alerte de bounties
+           qui me permet de configurer une alerte pour un style de mission / des objectifs
+           secondaires spéciaux et un palier minimum ») : règles persistées (user_bounty_alert),
+           matchées CLIENT-SIDE contre le cycle live (/api/bounties) — cf. public/js/
+           bounty-alerts.mjs (module PUR) + worldstate.mjs (rendu + veille de fond). -->
+      <div class="al-pane" id="alPaneBountyAlerts" data-sub="bounty-alerts">
+        <div class="section-intro">
+          <h2>Bounty Alerts</h2>
+          <p>Configure alerts for a bounty mission style, a special secondary objective, or a minimum mob level — the Chrysalith, Sanctum Anatomica &amp; Höllvania rotations are checked in the background, and you get a toast + a badge on the Alerts tab as soon as one matches, even off this screen.</p>
+        </div>
+        <div id="bountyAlertsContainer"></div>
+      </div>
+    </section>
+
+    <!-- FISSURES -->
+    <section id="view-fissures" class="view">
+      <div class="subnav" id="fiSubNav">
+        <button class="on" data-sub="fissures">Fissures</button>
+        <button data-sub="relics">Relics</button>
+        <button data-sub="resurgence">Resurgence</button>
+      </div>
+      <div class="fi-pane active" id="fiPaneFissures" data-sub="fissures">
+        <div class="section-intro">
+          <h2>Void Fissures</h2>
+          <p>Live Void Fissures across the Origin System — regular, Steel Path and Void Storms. Star a node to keep an eye on it, hide the ones you skip, tag your farm routes, and check which un-vaulted relics each era can crack.</p>
+        </div>
+        <div id="fissuresContainer"></div>
+      </div>
+      <div class="fi-pane" id="fiPaneRelics" data-sub="relics">
+        <div class="section-intro">
+          <h2>Relic Ledger</h2>
+          <p>Every Void Relic ranked by what it's worth to crack — platinum from warframe.market, ducats from the fixed Baro value. Sort by the best single drop or the average per run, and see which missions can open each one right now.</p>
+        </div>
+        <div id="relicsContainer"></div>
+      </div>
+      <div class="fi-pane" id="fiPaneResurgence" data-sub="resurgence">
+        <div class="section-intro">
+          <h2>Prime Resurgence</h2>
+          <p>Varzia's rotating stock of vaulted Primes — packs, weapons and cosmetics for the duo currently back, their 6 original relics valued like the Relic Ledger, and a preview of what she brings back next.</p>
+        </div>
+        <div id="resurgenceContainer"></div>
+      </div>
+    </section>
+
+    <!-- DUVIRI -->
+    <section id="view-duviri" class="view">
+      <div class="section-intro">
+        <h2>Duviri</h2>
+        <p>Every point of interest on the Duviri landscape, from the wiki's community map — fragments, somachords, Zariman tablets, resource patches, caves, Undercroft portals and Acrithis. Tick off what you have picked up, filter down to what you are hunting, and watch the Spiral to know which mood is running.</p>
+      </div>
+      <div id="duviriContainer"></div>
+    </section>
+
+    <!-- SYNDICATES -->
+    <section id="view-syndicates" class="view">
+      <div id="syndicatesContainer"></div>
+    </section>
+
+    <!-- ADMIN -->
+    <section id="view-admin" class="view">
+      <div class="section-intro">
+        <h2>Administration</h2>
+        <p>Administrator space. Re-import the catalog from Public Export and manage other users' accounts.</p>
+      </div>
+
+      <div class="admin-card">
+        <div class="admin-card-head">
+          <h3>Catalog</h3>
+          <button class="btn primary" id="reimportBtn">↻ Re-import catalog</button>
+        </div>
+        <p class="hint">Re-run enrichment (weapons, Warframes, companions, versions). Does not affect accounts or progress. May take a few seconds.</p>
+        <pre class="admin-output" id="reimportOut" hidden></pre>
+      </div>
+
+      <div class="admin-card">
+        <div class="admin-card-head">
+          <h3>Market prices</h3>
+          <span class="count" id="marketState"></span>
+          <button class="btn primary" id="marketRefreshFastBtn">↻ Refresh available</button>
+          <button class="btn" id="marketRefreshFullBtn">↻ Refresh all</button>
+        </div>
+        <p class="hint">warframe.market sell prices power the Syndicates ranking and the Relic Ledger. They refresh on their own: syndicate mods and available (un-vaulted) relic parts every hour, vaulted relic parts every six. <strong>Refresh available</strong> pulls the hourly set now; <strong>Refresh all</strong> also re-prices vaulted parts (about five minutes). Prices fill in as the pass goes.</p>
+      </div>
+
+      <div class="admin-card">
+        <div class="admin-card-head">
+          <h3>Accounts</h3>
+          <span class="count" id="adminUserCount"></span>
+        </div>
+        <div class="admin-users" id="adminUsers"></div>
+      </div>
+    </section>
+
+    <!-- PLAYERS (annuaire de profils publics + dossier en lecture seule) -->
+    <section id="view-players" class="view">
+      <div id="playersDirectory">
+        <div class="section-intro">
+          <h2>Players</h2>
+          <p>Browse fellow Tenno who made their profile public, and inspect their arsenal, Helminth and Railjack — read-only.</p>
+          <input type="search" id="playerSearch" placeholder="Find a Tenno…" autocomplete="off">
+        </div>
+        <div class="player-grid" id="playerGrid"></div>
+        <p class="empty" id="playersEmpty" hidden>No public profiles yet. Flip on “Public profile” in your Profile menu to be the first.</p>
+      </div>
+
+      <div id="playerProfile" hidden>
+        <button class="player-back" id="playerBack" type="button">‹ Back to players</button>
+        <div class="player-hero" id="playerHero"></div>
+        <div class="seg player-sections" id="playerSectionSeg">
+          <button class="on" data-v="arsenal">Arsenal</button>
+          <button data-v="helminth">Helminth</button>
+          <button data-v="railjack">Railjack</button>
+          <button data-v="mods" class="padm-seg" hidden>Mods</button>
+          <button data-v="arcanes" class="padm-seg" hidden>Arcanes</button>
+          <button data-v="rivens" class="padm-seg" hidden>Rivens</button>
+          <button data-v="loadouts" class="padm-seg" hidden>Loadouts</button>
+          <button data-v="tasks" class="padm-seg" hidden>Tasks</button>
+          <button data-v="goals" class="padm-seg" hidden>Goals</button>
+        </div>
+        <div class="player-pane" id="playerArsenalPane">
+          <div class="player-arsenal-filters">
+            <input type="search" id="playerArsenalSearch" placeholder="Search this arsenal…" autocomplete="off">
+            <div class="seg" id="playerSlotSeg">
+              <button class="on" data-v="">All</button>
+              <button data-v="Warframe">Warframes</button>
+              <button data-v="Weapon">Weapons</button>
+              <button data-v="Companion">Companions</button>
+              <button data-v="Archwing">Archwing</button>
+              <button data-v="Necramech">Necramech</button>
+              <button data-v="Modular">Modular</button>
+            </div>
+            <div class="seg" id="playerPrimeSeg">
+              <button class="on" data-v="">Prime &amp; non</button>
+              <button data-v="1">Prime</button>
+              <button data-v="0">Non-Prime</button>
+              <button data-v="unique">Unique</button>
+            </div>
+            <div class="seg hidden" id="playerWeaponTypeSeg"><button class="on" data-v="">All types</button></div>
+            <div class="seg hidden" id="playerCompanionTypeSeg"><button class="on" data-v="">All types</button></div>
+            <div class="seg hidden" id="playerModularKind">
+              <button class="on" data-v="">All types</button>
+              <button data-v="kitgun">Kitgun</button>
+              <button data-v="amp">Amp</button>
+              <button data-v="zaw">Zaw</button>
+              <button data-v="moa">MOA</button>
+              <button data-v="hound">Hound</button>
+            </div>
+            <div class="seg" id="playerConfigStatusSeg">
+              <button class="on" data-v="">All</button>
+              <button data-v="to_build">To Build</button>
+              <button data-v="in_progress">In Progress</button>
+              <button data-v="auto_import">Auto imported</button>
+              <button data-v="needs_update">Needs update</button>
+              <button data-v="done">Done</button>
+            </div>
+            <div class="filter-switches">
+              <label class="switch energy"><input type="checkbox" id="playerFilterHelminth"><span></span> With Helminth</label>
+              <label class="switch energy"><input type="checkbox" id="playerFilterShards"><span></span> With Archon shards</label>
+            </div>
+          </div>
+          <div class="cards" id="playerCatalog"></div>
+          <p class="empty" id="playerCatalogEmpty" hidden>Nothing owned in this category.</p>
+        </div>
+        <div class="player-pane" id="playerHelminthPane" hidden>
+          <div class="cards" id="playerHelminth"></div>
+          <p class="empty" id="playerHelminthEmpty" hidden>No subsumed Warframes on record.</p>
+        </div>
+        <div class="player-pane" id="playerRailjackPane" hidden></div>
+        <div class="player-pane" id="playerModsPane" hidden></div>
+        <div class="player-pane" id="playerArcanesPane" hidden></div>
+        <div class="player-pane" id="playerRivensPane" hidden></div>
+        <div class="player-pane" id="playerLoadoutsPane" hidden></div>
+        <div class="player-pane" id="playerTasksPane" hidden></div>
+        <div class="player-pane" id="playerGoalsPane" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sitefoot">
+    <div class="sf-inner">
+      <div class="sf-col sf-version">
+        <span class="sf-label">Latest update</span>
+        <span class="sf-ver" id="footVersion">—</span>
+        <span class="sf-sub" id="footUpdated">Loading…</span>
+      </div>
+      <div class="sf-col">
+        <span class="sf-label">Contacts</span>
+        <div class="sf-cols">
+          <div class="sf-col">
+            <span class="sf-line"><span class="sf-k">Discord</span><span class="sf-v">hugo_v</span></span>
+            <span class="sf-line"><span class="sf-k">Warframe</span><span class="sf-v">Durzoo</span></span>
+          </div>
+          <div class="sf-col">
+            <span class="sf-line"><span class="sf-k">Discord</span><span class="sf-v">_valou.</span></span>
+            <span class="sf-line"><span class="sf-k">Warframe</span><span class="sf-v">LeGourmand</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- MODAL DÉTAIL OBJET -->
+<div class="modal-backdrop" id="modal" hidden>
+  <div class="modal item-modal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    <header class="modal-head">
+      <div class="modal-img" id="mImg"></div>
+      <div>
+        <h2 id="mTitle"></h2>
+        <p class="modal-meta" id="mMeta"></p>
+      </div>
+      <a id="mWiki" class="modal-wiki" target="_blank" rel="noopener noreferrer">Warframe Wiki</a>
+    </header>
+    <div class="own-row">
+      <label class="switch energy"><input type="checkbox" id="mOwned"><span></span> Owned</label>
+      <input type="text" id="mNotes" placeholder="Free note on item…">
+    </div>
+    <div id="mLinks" class="mlinks" hidden></div>
+    <div id="mIncarnon" class="minc" hidden></div>
+    <div id="mKuvaBonus" class="mkuva" hidden></div>
+    <div class="cfg-head">
+      <h3>Configurations</h3>
+      <button class="btn primary" id="addConfig">+ Add config</button>
+    </div>
+    <div id="configList" class="cfg-list"></div>
+  </div>
+</div>
+
+<!-- Modular gear: assemble (kitgun / amp / zaw / moa) + its builds -->
+<div class="modal-backdrop" id="modularModal" hidden>
+  <div class="modal mod-modal" role="dialog" aria-modal="true" aria-label="Modular gear">
+    <button class="modal-close" id="modularClose" aria-label="Close">✕</button>
+    <header class="modal-head">
+      <div class="modal-img" id="modImg"></div>
+      <div>
+        <h2 id="modTitle"></h2>
+        <p class="modal-meta" id="modMeta"></p>
+      </div>
+    </header>
+    <div id="modBody"></div>
+  </div>
+</div>
+
+<!-- Loadout editor -->
+<div class="modal-backdrop" id="loadoutModal" hidden>
+  <div class="modal lo-modal" role="dialog" aria-modal="true" aria-label="Loadout">
+    <button class="modal-close" id="loadoutClose" aria-label="Close">✕</button>
+    <header class="modal-head">
+      <div class="modal-img" id="loImg"></div>
+      <div>
+        <h2 id="loTitle">New loadout</h2>
+        <p class="modal-meta" id="loMeta">Pick gear for each slot</p>
+      </div>
+    </header>
+    <div id="loBody"></div>
+  </div>
+</div>
+
+<!-- Mod / Arcane picker (build creator) -->
+<div class="modal-backdrop" id="mpkModal" hidden>
+  <div class="modal mpk-modal" role="dialog" aria-modal="true" aria-label="Choose mod">
+    <button class="modal-close" id="mpkClose" aria-label="Close">✕</button>
+    <header class="modal-head">
+      <div>
+        <h2 id="mpkTitle">Choose a mod</h2>
+        <p class="modal-meta" id="mpkMeta"></p>
+      </div>
+    </header>
+    <div id="mpkBody"></div>
+  </div>
+</div>
+
+<!-- Import build from screenshot (build creator) — OCR local (tesseract, déjà vendorisé pour les
+     rivens) + analyse d'image pure JS pour les rangs (pips) et l'aptitude Helminth (icônes), zéro
+     dépendance/coût externe. cf. docs/build-creator.md. -->
+<div class="modal-backdrop" id="biModal" hidden>
+  <div class="modal bi-modal" role="dialog" aria-modal="true" aria-labelledby="biTitle">
+    <button class="modal-close" id="biClose" aria-label="Close">✕</button>
+    <header class="modal-head">
+      <div>
+        <h2 id="biTitle">Import from screenshot</h2>
+        <p class="modal-meta">Reads mods, arcanes, config name and Helminth ability from the game's Upgrades screen — verify before applying.</p>
+      </div>
+    </header>
+    <div class="bi-scan">
+      <button class="btn ghost bi-scan-btn" type="button">⤓ Scan a screenshot</button>
+      <input type="file" class="bi-scan-file" accept="image/*" hidden>
+      <span class="bi-scan-status hint" hidden></span>
+      <span class="bi-scan-hint hint">Pick, paste (Ctrl+V) or drop a screenshot of the Upgrades screen (the mod list, not the 3D view).</span>
+    </div>
+    <div id="biBody" class="bi-body"></div>
+    <div class="bi-foot" hidden>
+      <button class="btn ghost" data-act="close">Cancel</button>
+      <button class="btn primary bi-apply" type="button" disabled>Apply to build</button>
+    </div>
+  </div>
+</div>
+
+<!-- Custom task editor -->
+<div class="modal-backdrop" id="taskModal" hidden>
+  <div class="modal modal-narrow" role="dialog" aria-modal="true">
+    <button class="modal-close" id="taskModalClose" aria-label="Close">✕</button>
+    <header class="modal-head">
+      <div><h2 id="taskModalTitle">New custom task</h2>
+        <p class="modal-meta">A personal task, just for your account.</p></div>
+    </header>
+    <form id="taskForm" class="task-form">
+      <label>Title
+        <input type="text" id="ctText" maxlength="300" placeholder="e.g. Daily relic refinement" required></label>
+      <label>Reset
+        <select id="ctCategory">
+          <option value="daily">Daily — resets every day</option>
+          <option value="weekly">Weekly — resets every Monday</option>
+          <option value="other">Other — custom cycle or manual</option>
+        </select></label>
+      <label id="ctHourRow" hidden>Reset time (hour)
+        <select id="ctHour">
+          <option value="">Default — 00:00 UTC</option>
+          <option value="0">00:00</option><option value="1">01:00</option><option value="2">02:00</option>
+          <option value="3">03:00</option><option value="4">04:00</option><option value="5">05:00</option>
+          <option value="6">06:00</option><option value="7">07:00</option><option value="8">08:00</option>
+          <option value="9">09:00</option><option value="10">10:00</option><option value="11">11:00</option>
+          <option value="12">12:00</option><option value="13">13:00</option><option value="14">14:00</option>
+          <option value="15">15:00</option><option value="16">16:00</option><option value="17">17:00</option>
+          <option value="18">18:00</option><option value="19">19:00</option><option value="20">20:00</option>
+          <option value="21">21:00</option><option value="22">22:00</option><option value="23">23:00</option>
+        </select>
+        <small class="task-form-hint">Your local hour, like a Sortie's fixed reset. Default = 00:00 UTC.</small></label>
+      <label id="ctPeriodRow" hidden>Reset cycle
+        <input type="text" id="ctPeriod" placeholder="e.g. 8h, 2d, 1d12h — leave empty for manual">
+        <small class="task-form-hint">Format: number + unit (d/h/m). Empty = no auto-reset.</small></label>
+      <label>Section
+        <input type="text" id="ctGroup" list="ctGroupList" maxlength="40" placeholder="Daily, Weekly, or your own — e.g. Vendors">
+        <datalist id="ctGroupList"></datalist>
+        <small class="task-form-hint">Where it's shown: Daily / Weekly / Other, or a custom section name. Empty = its reset section.</small></label>
+      <div class="task-form-grid">
+        <label>Location <input type="text" id="ctLocation" maxlength="200" placeholder="optional"></label>
+        <label>NPC <input type="text" id="ctNpc" maxlength="200" placeholder="optional"></label>
+      </div>
+      <label>Info <input type="text" id="ctInfo" maxlength="200" placeholder="optional note"></label>
+      <div class="task-form-actions">
+        <button type="button" class="btn ghost" id="ctDelete" hidden>🗑 Delete</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn ghost" id="ctCancel">Cancel</button>
+        <button type="submit" class="btn primary" id="ctSave">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Goal editor -->
+<div class="modal-backdrop" id="goalModal" hidden>
+  <div class="modal modal-narrow" role="dialog" aria-modal="true">
+    <button class="modal-close" id="goalModalClose" aria-label="Close">✕</button>
+    <header class="modal-head">
+      <div><h2 id="goalModalTitle">New goal</h2>
+        <p class="modal-meta">A personal goal, just for your account.</p></div>
+    </header>
+    <form id="goalForm" class="task-form">
+      <label>Title
+        <input type="text" id="gTitle" maxlength="200" placeholder="e.g. Farm Saryn Prime" required></label>
+      <div class="task-form-grid goal-form-grid3">
+        <label>Status
+          <select id="gStatus">
+            <option value="todo">To Do</option>
+            <option value="in_progress">In Progress</option>
+            <option value="done">Done</option>
+          </select></label>
+        <label>Priority
+          <select id="gPriority">
+            <option value="2">High</option>
+            <option value="1" selected>Medium</option>
+            <option value="0">Low</option>
+          </select></label>
+        <label>Horizon
+          <select id="gHorizon">
+            <option value="short">Short term</option>
+            <option value="mid" selected>Mid term</option>
+            <option value="long">Long term</option>
+          </select></label>
+      </div>
+      <label>Linked item <span class="task-form-hint">(optional)</span>
+        <div class="goal-item-pick">
+          <input type="text" id="gItemSearch" autocomplete="off" placeholder="Search a Warframe, weapon…">
+          <div class="goal-item-results" id="gItemResults" hidden></div>
+          <div class="goal-item-chosen" id="gItemChosen" hidden></div>
+        </div></label>
+      <label id="gConfigRow" hidden>Linked config <span class="task-form-hint">(optional — pick a specific build)</span>
+        <select id="gConfig"><option value="">— Whole item —</option></select></label>
+      <label>Notes
+        <textarea id="gNotes" maxlength="2000" rows="3" placeholder="optional notes"></textarea></label>
+      <div class="task-form-actions">
+        <button type="button" class="btn ghost" id="gDelete" hidden>🗑 Delete</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn ghost" id="gCancel">Cancel</button>
+        <button type="submit" class="btn primary" id="gSave">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Arsenal import (from public Warframe profile) -->
+<div class="modal-backdrop" id="importModal" hidden>
+  <div class="modal modal-narrow" role="dialog" aria-modal="true">
+    <button class="modal-close" id="importClose" aria-label="Close">✕</button>
+    <header class="modal-head">
+      <div><h2>Import your arsenal</h2>
+        <p class="modal-meta">From your public Warframe profile</p></div>
+    </header>
+    <div class="import-body">
+      <p class="import-intro">Scans your <strong>public</strong> profile for every Warframe, weapon and companion you've mastered, then lets you <strong>review</strong> the list before adding it — so anything you've since sold can be unticked. Nothing you already own is removed. Helminth, Railjack and Archon Shards aren't in public data, so those stay manual.</p>
+      <div class="import-form">
+        <label class="field"><span>Account ID</span>
+          <input type="text" id="impAccountId" autocomplete="off" spellcheck="false" placeholder="24-character ID from EE.log"></label>
+        <div class="field"><span>Platform</span>
+          <div class="seg" id="impPlatform">
+            <button type="button" class="on" data-v="pc">PC</button>
+            <button type="button" data-v="ps4">PS</button>
+            <button type="button" data-v="xb1">Xbox</button>
+            <button type="button" data-v="swi">Switch</button>
+            <button type="button" data-v="ios">iOS</button>
+          </div></div>
+      </div>
+      <button type="button" class="btn primary block" id="impRun">Scan profile</button>
+      <div class="import-msg" id="impMsg" hidden></div>
+      <div class="import-result" id="impResult" hidden></div>
+      <details class="import-help">
+        <summary>Where's my account ID?</summary>
+        <p>Open <code>EE.log</code> (Windows: <code>%localappdata%\Warframe\EE.log</code>) and search for <code>accountId=</code> — your ID is the 24-character value right after it. (The <em>"Logged in"</em> line only shows your name now.)</p>
+      </details>
+      <details class="import-help">
+        <summary>Paste profile data instead</summary>
+        <p>For a console account, or if the import above is rate-limited. Open your public profile in a browser, copy the whole page, and paste it below.</p>
+        <a id="impProfileLink" class="import-openlink" target="_blank" rel="noopener noreferrer" hidden>↗ Open my profile data</a>
+        <p class="import-url-note">Enter your account ID above and the link appears — or visit this URL yourself:</p>
+        <div class="import-url">https://api.warframe.com/cdn/getProfileViewingData.php?playerId=YOUR_ID</div>
+        <textarea id="impJson" rows="4" spellcheck="false" placeholder="Paste everything from that page here…"></textarea>
+        <button type="button" class="btn block" id="impRunJson">Scan pasted data</button>
+      </details>
+    </div>
+  </div>
+</div>
+
+<!-- Arsenal import (from a full authenticated inventory export, e.g. WarframeAPIHelper) -->
+<div class="modal-backdrop" id="importInvModal" hidden>
+  <div class="modal modal-narrow" role="dialog" aria-modal="true">
+    <button class="modal-close" id="importInvClose" aria-label="Close">✕</button>
+    <header class="modal-head">
+      <div><h2>Import inventory file</h2>
+        <p class="modal-meta">From a full inventory export (JSON)</p></div>
+    </header>
+    <div class="import-body">
+      <p class="import-intro">Reads a complete inventory export (e.g. from a tool like <strong>WarframeAPIHelper</strong>) — much richer than the public profile: mods and arcanes with their <strong>real rank</strong>, rivens with their <strong>exact rolled stats</strong>, owned <strong>cosmetics</strong>, your <strong>Kitgun/Zaw/Amp/MOA/Hound builds</strong>, and a best-effort <strong>Valence bonus</strong> (%) for Kuva/Tenet/Coda weapons. Nothing is written until you review and confirm.</p>
+      <label class="field import-file-field"><span>Inventory file (.json)</span>
+        <input type="file" id="impInvFile" accept="application/json,.json"></label>
+      <button type="button" class="btn primary block" id="impInvRun" disabled>Scan file</button>
+      <div class="import-msg" id="impInvMsg" hidden></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="glyphModal" hidden>
+  <div class="modal glyph-modal" role="dialog" aria-modal="true" aria-label="Choose a glyph">
+    <button class="modal-close" id="glyphClose" aria-label="Close">✕</button>
+    <header class="modal-head glyph-modal-head">
+      <div><h2>Choose your glyph</h2>
+        <p class="modal-meta">Your Tenno signature across Warframe Buddy</p></div>
+      <input type="search" id="avatarSearch" class="avatar-search" placeholder="Search glyphs…" autocomplete="off">
+    </header>
+    <div class="avatar-grid" id="avatarGrid"><p class="avatar-loading">Loading…</p></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="statusCodexModal" hidden>
+  <div class="modal codex-modal" role="dialog" aria-modal="true" aria-label="Status effects cheat sheet">
+    <button class="modal-close" id="statusCodexClose" aria-label="Close">✕</button>
+    <header class="modal-head">
+      <div><h2>Status effects cheat sheet</h2>
+        <p class="modal-meta">Every proc, how to generate it, and faction weaknesses</p></div>
+      <button type="button" class="codex-open-tab" id="statusCodexOpenTab">Open in tab ↗</button>
+    </header>
+    <div id="statusCodexBody"></div>
+  </div>
+</div>
+
+<!-- Build d'un autre joueur (lecture seule) -->
+<div class="modal-backdrop" id="playerBuildModal" hidden>
+  <div class="modal item-modal" role="dialog" aria-modal="true" aria-label="Builds">
+    <button class="modal-close" id="pbuildClose" aria-label="Close">✕</button>
+    <header class="modal-head">
+      <div class="modal-img" id="pbuildImg"></div>
+      <div>
+        <h2 id="pbuildTitle"></h2>
+        <p class="modal-meta" id="pbuildMeta"></p>
+      </div>
+      <a id="pbuildWiki" class="modal-wiki" target="_blank" rel="noopener noreferrer">Warframe Wiki</a>
+    </header>
+    <div id="pbuildLinks" class="mlinks" hidden></div>
+    <div id="pbuildBody" class="pbuild-body"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="reviewModal" hidden>
+  <div class="modal review-modal" role="dialog" aria-modal="true" aria-label="Review imported gear">
+    <button class="modal-close" id="reviewClose" aria-label="Close">✕</button>
+    <header class="modal-head review-head">
+      <div><h2>Review your gear</h2>
+        <p class="modal-meta" id="reviewMeta">From your public profile</p></div>
+      <input type="search" id="reviewSearch" class="avatar-search" placeholder="Filter by name…" autocomplete="off">
+    </header>
+    <p class="ir-hint" id="reviewHint"></p>
+    <div class="review-toolbar">
+      <div class="review-bulk">
+        <button type="button" class="btn small" id="reviewAll">Select all</button>
+        <button type="button" class="btn small" id="reviewNone">Select none</button>
+      </div>
+      <span class="review-count" id="reviewCount"></span>
+    </div>
+    <div class="review-list" id="reviewList"></div>
+    <div class="review-foot">
+      <span class="ir-skip" id="reviewSkip"></span>
+      <button type="button" class="btn primary" id="reviewApply">Add items</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

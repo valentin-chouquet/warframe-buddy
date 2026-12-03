@@ -1,0 +1,113 @@
+<section begin=tierlist />
+<div class="tabbertab"><tabber>
+|-|Engines Mk III=
+{| class="listtable" style="font-size: 85%"
+! style="width:24%;" |
+! style="width:19%;" | [[File:HouseSigma.png|18px]] Sigma
+! style="width:19%;" | [[File:HouseLavan.png|18px]] Lavan
+! style="width:19%;" | [[File:HouseVidar.png|18px]] Vidar
+! style="width:19%;" | [[File:HouseZetki.png|18px]] Zetki
+|-
+! || colspan="4" | '''Item Stats'''
+|-
+! style="text-align: right; padding-right: 5px;" | Engine Speed
+|30 m/s || {{Text|Crimson|10 - 30 m/s}} || {{Text|DarkGreen|30 - 60 m/s}} || {{Text|Chocolate|20 - 40 m/s}}
+|-
+! style="text-align: right; padding-right: 5px;" | Engine Boost
+|0.20x || {{Text|DarkGreen|0.30 - 0.60x}} || {{Text|Crimson|0.05 - 0.20x}} || {{Text|Chocolate|0.10 - 0.30x}}
+|-
+! || colspan="4" | '''Equipped Stats'''
+|-
+! style="text-align: right; padding-right: 5px;" | Engine Speed
+|180 m/s || {{Text|Crimson|160 - 180 m/s}} || {{Text|DarkGreen|180 - 210 m/s}} || {{Text|Chocolate|170 - 190 m/s}}
+|-
+! style="text-align: right; padding-right: 5px;" | Engine Boost
+|1.45x || {{Text|DarkGreen|1.55 - 1.85x}} || {{Text|Crimson|1.30 - 1.45x}} || {{Text|Chocolate|1.35 - 1.55x}}
+|-
+! style="text-align: right; padding-right: 5px;" | Speed While Boosting
+|261 m/s || {{Text|DarkGreen|248 - 333 m/s}} || {{Text|Chocolate|234 - 305 m/s}} || {{Text|Crimson|230 - 295 m/s}}
+|-
+|}
+|-|Engines Mk II=
+{| class="listtable" style="font-size: 85%"
+! style="width:24%;" |
+! style="width:19%;" | [[File:HouseSigma.png|18px]] Sigma
+! style="width:19%;" | [[File:HouseLavan.png|18px]] Lavan
+! style="width:19%;" | [[File:HouseVidar.png|18px]] Vidar
+! style="width:19%;" | [[File:HouseZetki.png|18px]] Zetki
+|-
+! || colspan="4" | '''Item Stats'''
+|-
+! style="text-align: right; padding-right: 5px;" | Engine Speed
+|20 m/s || {{Text|Crimson|5 - 20 m/s}} || {{Text|DarkGreen|20 - 40 m/s}} || {{Text|Chocolate|10 - 30 m/s}}
+|-
+! style="text-align: right; padding-right: 5px;" | Engine Boost
+|0.10x || {{Text|DarkGreen|0.20 - 0.40x}} || {{Text|Crimson|0.05 - 0.10x}} || {{Text|Chocolate|0.10 - 0.20x}}
+|-
+! || colspan="4" | '''Equipped Stats'''
+|-
+! style="text-align: right; padding-right: 5px;" | Engine Speed
+|170 m/s || {{Text|Crimson|155 - 170 m/s}} || {{Text|DarkGreen|170 - 190 m/s}} || {{Text|Chocolate|160 - 180 m/s}}
+|-
+! style="text-align: right; padding-right: 5px;" | Engine Boost
+|1.35x || {{Text|DarkGreen|1.45 - 1.65x}} || {{Text|Crimson|1.30 - 1.35x}} || {{Text|Chocolate|1.35 - 1.45x}}
+|-
+! style="text-align: right; padding-right: 5px;" | Speed While Boosting
+|238 m/s || {{Text|DarkGreen|233 - 289 m/s}} || {{Text|Crimson|221 - 266 m/s}} || {{Text|Chocolate|224 - 270 m/s}}
+|-
+|}
+|-|Engines Mk I=
+{| class="listtable" style="font-size: 85%"
+! style="width:24%;" |
+! style="width:19%;" | [[File:HouseSigma.png|18px]] Sigma
+! style="width:19%;" | [[File:HouseLavan.png|18px]] Lavan
+! style="width:19%;" | [[File:HouseVidar.png|18px]] Vidar
+! style="width:19%;" | [[File:HouseZetki.png|18px]] Zetki
+|-
+! || colspan="4" | '''Item Stats'''
+|-
+! style="text-align: right; padding-right: 5px;" | Engine Speed
+|10 m/s || {{Text|Crimson|5 - 10 m/s}} || {{Text|DarkGreen|10 - 30 m/s}} || {{Text|Chocolate|10 - 20 m/s}}
+|-
+! style="text-align: right; padding-right: 5px;" | Engine Boost
+|0 || 0 || 0 || 0
+|-
+! || colspan="4" | '''Equipped Stats'''
+|-
+! style="text-align: right; padding-right: 5px;" | Engine Speed
+|160 m/s || {{Text|Crimson|155 - 160 m/s}} || {{Text|DarkGreen|160 - 180 m/s}} || {{Text|Chocolate|160 - 170 m/s}}
+|-
+! style="text-align: right; padding-right: 5px;" | Engine Boost
+|1.25x || 1.25x || 1.25x || 1.25x
+|-
+! style="text-align: right; padding-right: 5px;" | Speed While Boosting
+|208 m/s || {{Text|Crimson|202 - 208 m/s}} || {{Text|DarkGreen|208 - 234 m/s}} || {{Text|Chocolate|208 - 221 m/s}}
+|-
+|}
+|-|Engines=
+{| class="listtable" style="font-size: 85%; width: 43%;"
+! style="width: 56%" |
+! style="width: 44%" | [[File:HouseSigma.png|18px]] Sigma
+|-
+! || | '''Item Stats'''
+|-
+! style="text-align: right; padding-right: 5px;" | Engine Speed
+|0 m/s
+|-
+! style="text-align: right; padding-right: 5px;" | Engine Boost
+|0
+|-
+! || | '''Equipped Stats'''
+|-
+! style="text-align: right; padding-right: 5px;" | Engine Speed
+|150 m/s
+|-
+! style="text-align: right; padding-right: 5px;" | Engine Boost
+|1.25x
+|-
+! style="text-align: right; padding-right: 5px;" | Speed While Boosting
+|195 m/s
+|-
+|}
+</tabber></div>
+<section end=tierlist />

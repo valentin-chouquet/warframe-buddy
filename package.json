@@ -1,0 +1,19 @@
+{
+  "name": "warframe-tracker",
+  "version": "1.0.0",
+  "description": "Suivi de l'Arsenal WARFRAME (warframes, armes, compagnons, configs, Helminth) — front + BDD enrichie depuis le Public Export. Zéro dépendance npm.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "enrich": "node --experimental-sqlite scripts/enrich-official.mjs",
+    "start": "node --experimental-sqlite server.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "license": "MIT",
+  "dependencies": {
+    "luaparse": "^0.3.1",
+    "lzma": "^2.3.2"
+  }
+}

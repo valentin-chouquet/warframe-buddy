@@ -1,0 +1,32 @@
+# Caddyfile — Reverse proxy + HTTPS automatique (Let's Encrypt) via un sous-domaine gratuit.
+#
+# Avec un nom d'hôte public (ex: un sous-domaine DuckDNS gratuit pointant vers ton IP),
+# Caddy obtient et renouvelle TOUT SEUL un VRAI certificat reconnu — aucun avertissement
+# navigateur, cadenas vert partout. Il redirige aussi HTTP→HTTPS.
+#
+# Prérequis : le serveur doit être joignable depuis Internet sur les ports 80 ET 443
+# (Caddy en a besoin pour le challenge ACME). Voir le README pour la mise en place DuckDNS.
+#
+# Paramétré par variables d'environnement (identique en conteneur et bare-metal) :
+#   - SITE_ADDRESS : ton nom d'hôte public (ex: monwf.duckdns.org)
+#   - ACME_EMAIL   : ton email (compte ACME + notifications d'expiration)
+#   - BACKEND      : upstream de l'app (défaut localhost:3000 ; compose met app:3000)
+#
+# Bare-metal :  SITE_ADDRESS=monwf.duckdns.org ACME_EMAIL=toi@exemple.fr \
+#                 caddy run --config deploy/Caddyfile
+# Conteneur  :  géré par docker-compose.yml (variables passées au service caddy).
+
+{$SITE_ADDRESS} {
+	# Email du compte ACME (Let's Encrypt) : renouvellement auto + alertes d'expiration.
+	tls {$ACME_EMAIL}
+
+	# Transmet à l'app Node. Caddy ajoute X-Forwarded-Proto=https / -For, que l'app lit
+	# (TRUST_PROXY) pour poser des cookies Secure et logguer la vraie IP cliente.
+	reverse_proxy {$BACKEND:localhost:3000}
+
+	encode zstd gzip
+
+	log {
+		output stdout
+	}
+}

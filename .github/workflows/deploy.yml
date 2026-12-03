@@ -1,0 +1,57 @@
+# Déploiement continu — à chaque push sur `main`, GitHub Actions se connecte au serveur
+# en SSH, met à jour le code (git pull) et relance Compose. Le build se fait sur le
+# serveur (rapide : aucune dépendance npm). La base et le .env du serveur ne sont jamais
+# touchés (ils sont gitignorés).
+#
+# Secrets à définir dans GitHub (Settings → Secrets and variables → Actions) :
+#   SSH_HOST  : IP ou nom d'hôte du serveur (ex: warframetracker.duckdns.org)
+#   SSH_USER  : utilisateur SSH (ex: hugo)
+#   SSH_KEY   : clé privée de déploiement (contenu de ~/.ssh/wf_deploy)
+#   SSH_PORT  : port SSH (optionnel, défaut 22)
+
+name: Déploiement
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:        # permet aussi de lancer le déploiement à la main depuis l'UI
+
+concurrency:
+  group: deploy-production  # un seul déploiement à la fois
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Vérification syntaxe
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: node --check sur tous les modules
+        run: |
+          for f in server.mjs src/*.mjs scripts/*.mjs; do
+            echo "→ $f"; node --check "$f"
+          done
+
+  deploy:
+    name: Déploiement SSH
+    needs: check            # ne déploie que si la syntaxe est bonne
+    runs-on: ubuntu-latest
+    steps:
+      - name: Connexion SSH et redéploiement
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_KEY:  ${{ secrets.SSH_KEY }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+        run: |
+          echo "DEBUG host=[${SSH_HOST}] user=[${SSH_USER}] port=[${SSH_PORT}]"
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -p "${SSH_PORT:-22}" "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          ssh -i ~/.ssh/id_deploy -o IdentitiesOnly=yes -p "${SSH_PORT:-22}" \
+              "$SSH_USER@$SSH_HOST" \
+              "cd /home/hugo/warframe-tracker && git pull --ff-only && docker compose -p warframe-tracker up -d --build --remove-orphans && docker image prune -f"
